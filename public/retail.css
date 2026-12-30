@@ -304,3 +304,4 @@ dialog>button,dialog select,dialog input{width:100%;margin:5px 0}
 .rankRows>div{gap:6px}
 }
 }
+@media(max-width:1190px){.sidebar .brand img{display:none}}

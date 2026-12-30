@@ -74,7 +74,7 @@ function deskOrder(o){
  if(o.saleId)actions.push(vBtn('Transaksi #'+o.saleId,async()=>vSale((await vGet('sales')).find(x=>x.id===o.saleId))))
  if(o.hidePrice||o.gift)actions.push(vBtn('Nota hadiah',async()=>{
   const products=await vGet('/api/products')
-  const text=['Bawazier','Untuk '+(o.recipient||'penerima'),...o.items.map(i=>i.qty+' × '+(products.find(p=>p.id===i.id)?.nama||'Produk #'+i.id)),o.card||''].join('\n')
+  const text=['Souqary','Untuk '+(o.recipient||'penerima'),...o.items.map(i=>i.qty+' × '+(products.find(p=>p.id===i.id)?.nama||'Produk #'+i.id)),o.card||''].join('\n')
   vShow('Nota tanpa harga','<pre class="pastReceipt vPrint">'+esc(text)+'</pre>',[vBtn('Cetak / PDF',()=>window.print()),vBtn('Kembali',()=>deskOrder(o))])
  }))
  const fields=[['Pemesan',o.peer.split('@')[0]],['Status',o.status],['Pesanan',o.quote],['Penerima',o.recipient],['WA penerima',o.phone],['Tujuan',o.address||o.fulfillment],['Jadwal',[o.date,o.time].filter(Boolean).join(' ')],['Pembayaran',o.payment||o.preference||'Belum diverifikasi'],['Ucapan',o.card]]

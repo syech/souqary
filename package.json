@@ -1,10 +1,10 @@
 {
-  "name": "bawazier-pos",
+  "name": "souqary",
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "Bawazier POS untuk kasir, persediaan, keuangan dan layanan pelanggan",
+  "description": "Souqary POS untuk kasir, persediaan, keuangan dan layanan pelanggan",
   "scripts": {
     "start": "node scripts/run-store.mjs",
     "start:web": "node scripts/run-store.mjs --web-only",

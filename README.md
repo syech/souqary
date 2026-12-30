@@ -1,68 +1,54 @@
-# Bawazier POS
+![Souqary](docs/images/souqary.svg)
 
-Aplikasi kasir dan pengelolaan Bawazier Store berbasis web. Kasir mencatat penjualan di komputer toko. Owner dapat meninjau stok, arus kas, laporan, dan pesanan WhatsApp dalam aplikasi yang sama.
+[English](README.md) · [Bahasa Indonesia](README.id.md) · [العربية](README.ar.md)
 
-[**Open source · MIT**](LICENSE.md) · **Bahasa Indonesia** · **PostgreSQL** · **Node.js 24**
+# From a WhatsApp question to a sale at the counter
 
-[Instalasi](#instalasi) · [Lisensi MIT](LICENSE.md)
+Souqary is a self-hosted point of sale for shops that sell in person and over WhatsApp. Look up stock, prepare an order, take a deposit and follow the balance in one place.
 
-## Tampilan aplikasi
+[MIT](LICENSE.md) · Node.js 24 · PostgreSQL · [Docker Compose](compose.yaml) · [GitHub Issues](https://github.com/syech/souqary/issues)
 
-Tampilan desktop 1440 × 900 dengan data simulasi.
+## Meet Souqary AI
 
-### Dashboard
+When a customer asks “How much for three?”, the assistant can use recent messages to identify the product. Catalog and pricing rules supply the numbers. Staff can take over the chat and verify payment.
 
-![Dashboard](docs/images/ringkasan.png)
+![Illustrative conversation using fictional data. The application interface is in Indonesian.](docs/images/flow.gif)
 
-### POS Kasir
+Illustrative conversation using fictional data. The application interface is in Indonesian.
 
-![POS Kasir](docs/images/kasir.png)
+## Store tour
 
-### Manajemen Produk
+### Today’s sales, outstanding balances and stock alerts
 
-![Manajemen Produk](docs/images/stok.png)
+![Today’s sales, outstanding balances and stock alerts](docs/images/ringkasan.png)
 
-## Fitur utama
+### Search a 4 × 5 catalog, hold a cart, accept partial payments and issue receipts
 
-| Area | Yang bisa dilakukan |
-|---|---|
-| Dashboard | Meninjau omzet, transaksi terakhir, stok rendah, produk terlaris dan tren per jam, hari, minggu atau bulan. |
-| POS Kasir | Memilih produk dari grid desktop 4 × 5, mencari, memfilter, mengganti satuan, menunda pesanan, memberi diskon, menambah ongkir dan membuka pembayaran dengan F2. |
-| Pembayaran | Mencatat lunas, DP atau utang, pembayaran lanjutan, kembalian, retur, pembatalan, struk dan invoice. |
-| Persediaan | Mengelola produk, harga modal, barang masuk, batch, kedaluwarsa, mutasi, opname dan beberapa satuan. |
-| Pembelian | Mengelola pemasok, purchase order, penerimaan barang, retur dan utang pemasok. |
-| Keuangan | Mencatat kas awal dan akhir shift, pemasukan, pengeluaran, rekening, transfer, gaji dan piutang. |
-| Pelanggan | Menyimpan kontak pembeli, mengelola grup dan loyalitas, serta mencatat persetujuan promosi. |
-| WhatsApp | Menyatukan potongan pesan, menjawab pertanyaan katalog, membuat draf, menangani pesanan hadiah, mengambil alih chat dan menilai respons bot. |
-| Laporan dan pengaturan | Meninjau kinerja penjualan, produk, pembelian dan staf, mengelola akses, melihat aktivitas serta mengekspor data. |
+![Search a 4 × 5 catalog, hold a cart, accept partial payments and issue receipts](docs/images/kasir.png)
 
-Di desktop, halaman menggunakan paginasi. Hanya isi keranjang dan struk yang boleh digulir.
+### Track purchase costs, inventory batches, units and expiration dates
 
-## Spesifikasi
+![Track purchase costs, inventory batches, units and expiration dates](docs/images/stok.png)
 
-| Komponen | Kebutuhan atau rekomendasi |
-|---|---|
-| Sistem operasi | Windows 11 64-bit sebagai acuan operasional. Panduan menggunakan PowerShell. |
-| Aplikasi | Node.js 24, npm, Express 5, Prisma 6. Jalankan `npm.cmd ci` agar versi sesuai lockfile. |
-| Database | PostgreSQL lokal. Versi acuan 18. Verifikasi cadangan memerlukan `pg_dump`, `pg_restore` dan `createdb`. |
-| Komputer | Rekomendasi awal untuk satu kasir dengan AI cloud adalah CPU 4 inti, RAM 8 GB dan SSD. Sediakan ruang untuk database, dump, salinan QA dan log. Angka ini belum diuji sebagai batas minimum. |
-| Layar dan browser | Browser Chromium modern. Disarankan 1366 × 768 atau lebih. Tata letak desktop juga diuji pada 1280 × 720, 1158 × 848 dan 1920 × 910. |
-| Koneksi | Web dan database lokal memerlukan komputer toko yang menyala. WhatsApp, Instagram, layanan AI cloud dan GitHub memerlukan internet. Tidak ada jaminan sinkronisasi offline antarperangkat. |
-| Printer opsional | Thermal ESC/POS melalui TCP atau Bluetooth dengan port COM Windows. Perlu uji cetak pada perangkat sebenarnya. |
-| Pengembangan | Git dan Git Credential Manager untuk publikasi. Python, Playwright dan Chromium untuk pemeriksaan desktop. |
+### Purchasing and finance
 
-## Instalasi
+Manage suppliers, purchase orders, returns, expenses, cash shifts and customer credit.
 
-Gunakan database PostgreSQL baru dan kosong. Jalankan perintah berikut di PowerShell.
+## Get started
+
+Use a fresh PostgreSQL database. Install Node.js 24, npm and Git. The example uses PowerShell.
+
 
 ```powershell
-git clone https://github.com/syech/bawazier-pos.git
-Set-Location bawazier-pos
+git clone https://github.com/syech/souqary.git
+cd souqary
 npm.cmd ci
 Copy-Item .env.example .env
 ```
 
-Isi DATABASE_URL di .env dengan URL PostgreSQL milik Anda. Tetapkan INITIAL_OWNER_PASSWORD dengan kata sandi unik minimal 16 karakter. Jalankan langkah berikut hanya untuk instalasi baru.
+
+Set DATABASE_URL in .env to your PostgreSQL URL. Set INITIAL_OWNER_PASSWORD to a unique password of at least 16 characters.
+
 
 ```powershell
 npx.cmd prisma generate
@@ -70,14 +56,38 @@ npx.cmd prisma migrate deploy
 npm.cmd run init:owner
 ```
 
-Hapus INITIAL_OWNER_PASSWORD dari .env setelah akun dibuat. Jalankan `npm.cmd run start:web`, buka http://127.0.0.1:3000 dan masuk dengan nama pengguna owner. Gunakan data uji sebelum mengoperasikan toko. Jangan mengekspos server langsung ke internet.
 
-## Batas rilis
+Remove INITIAL_OWNER_PASSWORD from .env after setup. Start the web app, then sign in as owner.
 
-Rilis ini berisi kode aplikasi, skema dan migrasi. Prototipe, skrip uji internal, data toko dan konfigurasi layanan tidak disertakan. Integrasi WhatsApp bersifat opsional. Perintah `npm.cmd start` juga memulai bot dan dapat mengirim pesan setelah terhubung. Instagram menggunakan simulasi secara default. Layanan eksternal dapat mengenakan biaya.
 
-## Kontribusi dan lisensi
+```powershell
+npm.cmd run start:web
+```
 
-Kirim perubahan melalui fork dan pull request. Sertakan cara menguji dengan data sintetis. Jangan sertakan data toko atau kredensial.
 
-Kode asli bebas digunakan dan dimodifikasi sesuai [MIT](LICENSE.md). Sertakan lisensi dalam redistribusi. Lihat [komponen pihak ketiga](THIRD_PARTY_NOTICES.md).
+[Souqary · localhost](http://127.0.0.1:3000)
+
+## Optional Docker Compose preview
+
+Instead of local Node.js and PostgreSQL, clone the project and copy .env.example to .env. Set POSTGRES_PASSWORD to a long random alphanumeric value. Start Docker and wait for database migrations. The second command creates the owner once using a password entered at the prompt.
+
+
+```powershell
+docker compose up -d --build
+docker compose run --rm web sh -c 'stty -echo; printf "Owner password: "; read -r INITIAL_OWNER_PASSWORD; stty echo; export INITIAL_OWNER_PASSWORD; npm run init:owner'
+```
+
+
+## WhatsApp and privacy
+
+For a native installation, set GROQ_API_KEY in .env for AI replies. Stop the web-only process, run npm start and scan the QR code from WhatsApp Linked Devices. Baileys is an unofficial client. Linking may trigger automated replies. Use a test account first. Cloud providers can receive message content and may charge fees.
+
+Keep the server local. Back up PostgreSQL separately. Never publish .env, chat logs or device sessions. Instagram defaults to simulation. Docker runs web only and has not yet been tested end to end.
+
+## Contribute
+
+Fork the project and open a pull request with reproducible steps and synthetic data. Priorities include multilingual UI, automated installation tests and a public test suite.
+
+Free to use, modify and redistribute under the MIT license. Keep the copyright and license notices.
+
+[MIT](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)

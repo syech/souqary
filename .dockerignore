@@ -1,0 +1,12 @@
+**
+!package*.json
+!prisma/
+!prisma/**
+!lib/
+!lib/**
+!public/
+!public/**
+!server.mjs
+!scripts/
+!scripts/run-store.mjs
+!scripts/init-owner.mjs

@@ -46,7 +46,7 @@ guard.listen(0+port+10000,'127.0.0.1',()=>{
  })
 })
 // Daily local dump. Never rotate unrelated backups or overwrite the last good file.
-if(!onlyWeb){
+if(!onlyWeb && fs.existsSync('scripts/verify-backup.mjs')){
  let running=false
  const tick=()=>{
   const day=new Date().toISOString().slice(0,10)

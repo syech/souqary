@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: souqary
+      POSTGRES_USER: souqary
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U souqary -d souqary"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://souqary:${POSTGRES_PASSWORD}@db:5432/souqary
+      POS_BIND_ADDRESS: 0.0.0.0
+      IG_DRY_RUN: "true"
+    ports:
+      - "127.0.0.1:3000:3000"
+    command: ["sh","-c","npx prisma migrate deploy && exec npm run start:web"]
+volumes:
+  database:

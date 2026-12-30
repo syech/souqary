@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bawazier POS</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/retail.css"><link rel="stylesheet" href="/v2.css"></head>
+<body>
+
+<button type="button" class="skip" id="skipLink" hidden>Lewati ke konten utama</button>
+
+<!-- ================= LOGIN ================= -->
+<div id="login">
+  <form class="card" id="loginForm" novalidate>
+    <h2>Bawazier POS</h2>
+    <div class="field"><label class="label" for="u">Username</label>
+      <input id="u" name="username" autocomplete="username"></div>
+    <div class="field"><label class="label" for="p">Password</label>
+      <input id="p" name="password" type="password" autocomplete="current-password"></div>
+    <button type="submit" id="loginBtn">Masuk</button>
+    <div class="msg" id="loginMsg" role="alert"></div>
+  </form>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <div class="brand">Bawazier<small>POS</small></div>
+      <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Sembunyikan menu" aria-expanded="true" title="Sembunyikan menu utama"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+    <nav class="nav" aria-label="Navigasi utama"><a title="Dashboard" aria-label="Dashboard" href="#/ringkasan" data-nav="ringkasan" ><span class="ico"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-layout-dashboard"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" />
+</svg>
+</span><span>Dashboard</span></a>
+<a title="POS Kasir" aria-label="POS Kasir" href="#/kasir" data-nav="kasir" ><span class="ico"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-store"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" />
+  <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" />
+  <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" />
+</svg>
+</span><span>POS Kasir</span></a>
+<small>Operasional</small><a title="Penjualan" aria-label="Penjualan" href="#/transaksi" data-nav="transaksi" data-gate="owner"><span class="ico"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-receipt-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13 16H8" />
+  <path d="M14 8H8" />
+  <path d="M16 12H8" />
+  <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
+</svg>
+</span><span>Penjualan</span></a>
+<a title="Produk" aria-label="Produk" href="#/stok" data-nav="stok" ><span class="ico"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <polyline points="3.29 7 12 12 20.71 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+</span><span>Produk</span></a>
+<a title="Pembelian" aria-label="Pembelian" href="#/pembelian" data-nav="pembelian" data-gate="owner"><span class="ico"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-truck"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+  <path d="M15 18H9" />
+  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+  <circle cx="17" cy="18" r="2" />
+  <circle cx="7" cy="18" r="2" />
+</svg>
+</span><span>Pembelian</span></a>
+<a title="Pelanggan" aria-label="Pelanggan" href="#/pelanggan" data-nav="pelanggan" ><span class="ico"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-users"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" />
+</svg>
+</span><span>Pelanggan</span></a>
+<small>Manajemen</small><a title="Keuangan" aria-label="Keuangan" href="#/arus" data-nav="arus" data-gate="owner"><span class="ico"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-wallet"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+</svg>
+</span><span>Keuangan</span></a>
+<a title="Laporan" aria-label="Laporan" href="#/laporan" data-nav="laporan" data-gate="owner"><span class="ico"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-chart-column"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="M18 17V9" />
+  <path d="M13 17V5" />
+  <path d="M8 17v-3" />
+</svg>
+</span><span>Laporan</span></a>
+<a title="WhatsApp" aria-label="WhatsApp" href="#/sesiWA" data-nav="sesiWA" data-gate="owner"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 16a9 9 0 1 1 4 4l-5 1z"/><path d="M8 8h2l1 3-1 1q1 2 3 2l1-1 3 1v2q-1 2-4 1-6-2-6-8z"/></svg></span><span>WhatsApp</span></a>
+<a title="Pemasaran" aria-label="Pemasaran" href="#/kampanye" data-nav="kampanye"><span class="ico"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-megaphone"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+  <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" />
+  <path d="M8 6v8" />
+</svg>
+</span><span>Pemasaran</span></a>
+<a title="Pengaturan" aria-label="Pengaturan" href="#/pengaturan" data-nav="pengaturan" data-gate="owner"><span class="ico"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-settings"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</span><span>Pengaturan</span></a></nav></aside>
+
+  <main id="main" tabindex="-1"><div id="sideUser"></div>
+      <button id="mobileMenu" type="button">☰ Menu</button>
+    <!-- ===== RINGKASAN ===== -->
+    <section class="seksi" id="seksi-ringkasan">
+      <div class="dashBar"><h2>Dashboard</h2><select id="dashView" data-gate="owner" aria-label="Panel dashboard">
+        <option value="trend">Tren</option><option value="orders">Transaksi</option><option value="other">Antrean &amp; kas</option>
+      </select></div>
+      <p class="sub">Ringkasan hari ini dan antrean yang perlu ditinjau.</p>
+      <div id="kpiWrap"></div>
+      <div id="dashPanels" data-gate="owner">
+        <article class="card"><div class="dashBar"><h3>Tren penjualan</h3>
+          <select id="trendPeriod" aria-label="Periode tren"><option value="hour">Per jam</option><option selected value="day">Per hari</option><option value="week">Per minggu</option><option value="month">Per bulan</option></select></div>
+          <div id="trend"></div></article>
+        <article class="card"><h3>Transaksi terakhir</h3><div id="recent"></div>
+          <div class="dashBar"><a href="#/kasir">Buka kasir →</a><a href="#/piutang" id="debtSummary">Piutang →</a></div></article>
+      </div>
+      <div id="insights" data-gate="owner"></div><dialog id="dashDetail" aria-labelledby="detailTitle"><div class="dashBar"><h3 id="detailTitle"></h3><form method="dialog"><button class="ghost sm">Tutup</button></form></div><div id="detailBody"></div><div id="rekonWrap" data-gate="owner"></div></dialog>
+      <div id="ringkasanNote" class="muted" style="font-size:13px"></div>
+    </section>
+
+    <!-- ===== KASIR ===== -->
+    <section class="seksi" id="seksi-kasir">
+      <div class="dashBar cashHead"><h2>POS Kasir</h2><button id="cashFilters" type="button" class="sm ghost">Filter</button>
+      <button id="mobileCart" class="sm ghost">Keranjang</button>
+      <button id="heldBtn" class="sm ghost">Ditunda (0)</button>
+      <a data-gate="owner" href="#/pelunasan">Pelunasan</a></div>
+      <p class="sub">Pilih produk dan pelanggan untuk memulai transaksi.</p>
+      <div class="card kasir-card">
+        <div class="kasirlayout">
+          <div class="kasirleft">
+            <fieldset class="fieldset">
+              <legend class="label">Cari produk aktif</legend>
+              <div class="kasirpick">
+                <div class="field searchfield">
+                  <label class="sr-only" for="kasirSearch">Cari produk</label>
+                  <input id="kasirSearch" type="search" placeholder="Cari nama / kategori / satuan…" autocomplete="off" aria-describedby="kasirPickHint" aria-label="Cari produk">
+                </div>
+                <div class="field">
+                  <label class="sr-only" for="kasirKat">Filter kategori</label>
+                  <select id="kasirKat" aria-label="Filter kategori produk">
+                    <option value="">Semua kategori</option>
+                    <option value="kurma">Kurma</option><option value="coklat">Coklat</option><option value="herbal">Herbal</option><option value="parfum">Parfum</option><option value="ihram">Ihram</option><option value="oleh-oleh">Oleh-oleh</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="sr-only" for="kasirSort">Urutkan produk</label>
+                  <select id="kasirSort" aria-label="Urutkan produk">
+                    <option value="nama">Nama A-Z</option>
+                    <option value="harga">Harga termurah</option>
+                    <option value="hargaDesc">Harga termahal</option>
+                    <option value="stokDesc">Stok terbanyak</option>
+                  </select>
+                </div>
+              </div>
+              <p class="hint" id="kasirPickHint" aria-live="polite">Memuat produk aktif…</p>
+              <div id="kasirProductList" class="product-grid" role="group" aria-label="Daftar produk aktif"></div>
+              <div id="kasirPager" aria-label="Halaman produk"></div>
+              <p class="sr-only" id="kasirAnnounce" role="status" aria-live="polite"></p>
+            </fieldset>
+          </div>
+          <div class="kasirright">
+            <div class="dashBar"><h3>Keranjang</h3><button id="holdBtn" type="button" class="sm ghost">Tunda</button></div>
+            <fieldset class="fieldset">
+              <legend class="label">Pelanggan <small>(opsional)</small></legend>
+              <div class="kasircust">
+                <div class="field" data-kfield="custNama">
+                  <label class="label" for="custNama">Nama</label>
+                  <textarea rows="1" maxlength="80" id="custNama" name="custNama" autocomplete="off" placeholder="Cari nama" aria-describedby="custNamaErr"></textarea>
+                  <p class="ferr" id="custNamaErr" hidden></p>
+                </div>
+                <div class="field" data-kfield="custNo">
+                  <label class="label" for="custNo">No. WA / kontak</label>
+                  <input id="custNo" name="custNo" type="tel" inputmode="tel" autocomplete="off" placeholder="08…" aria-describedby="custNoErr custHint">
+                  <p class="ferr" id="custNoErr" hidden></p>
+                </div>
+                <button class="sm ghost" type="button" id="btnSaveCust">Simpan</button>
+              </div>
+            </fieldset>
+            <label class="consent"><input type="checkbox" id="promoConsent"> Pelanggan setuju menerima promo WA</label>
+            <div class="orderlist">
+              <span class="label">Item order</span>
+              <div id="items"></div>
+              <div id="itemsEmpty" class="empty">Klik produk di sebelah kiri.</div>
+            </div>
+            <div class="kasirmeta">
+              <div class="field"><label class="label" for="otype">Tipe</label>
+                <select id="otype"><option value="retail">Eceran</option><option value="grosir">Grosir</option></select></div>
+              <div class="field"><label class="label" for="ongkir">Ongkir</label>
+                <input id="ongkir" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+              <div class="field"><label class="label" for="metodeBayar">Metode</label>
+                <select id="metodeBayar"><option value="tunai">Tunai</option><option value="transfer">Transfer</option><option value="qris">QRIS</option></select></div>
+              <div class="field"><label class="label" for="diskon">Diskon</label>
+                <input id="diskon" type="number" min="0" step="1" value="0"></div>
+            </div>
+            <dialog id="checkout"><div class="dashBar"><h3>Pembayaran</h3><button type="button" id="closePay" class="sm ghost">Kembali</button></div>
+            <div class="payHeader"><span>Total belanja</span><strong id="paySum"></strong></div>
+            <div class="payChoices">
+            <label>Jenis pembayaran<select id="payType"><option value="lunas">Bayar lunas</option><option value="dp">DP / sebagian</option><option value="utang">Utang tanpa DP</option></select></label>
+            </div>
+            <label id="orderOrigin">Sumber pesanan<select id="saleSource"><option>Toko</option><option>WhatsApp</option><option>Instagram</option><option>Marketplace</option><option>Lainnya</option></select></label>
+            <div id="creditPreview" hidden aria-live="polite"></div>
+            <div id="payCustomer"></div>
+            <div class="kasirpay" id="kasirpay">
+              <div class="field"><label class="label" for="uangDibayar">Uang diterima</label>
+                <input id="uangDibayar" type="text" inputmode="numeric" autocomplete="off" placeholder="Rp 0"></div>
+            </div>
+            <div class="quickpay" id="quickpay" role="group" aria-label="Nominal cepat">
+              <button type="button" class="sm ghost" data-uang="10000">10rb</button>
+              <button type="button" class="sm ghost" data-uang="20000">20rb</button>
+              <button type="button" class="sm ghost" data-uang="50000">50rb</button>
+              <button type="button" class="sm ghost" data-uang="100000">100rb</button>
+            </div>
+            <p id="payStatus" role="status"></p><button type="button" id="go" disabled>Simpan order</button></dialog>
+            <div class="kasirtotal" id="kasirTotal" aria-live="polite"></div>
+            <div class="toolbar" style="margin:12px 0 0">
+              <button type="button" id="payOpen" disabled>Bayar · F2</button>
+              <button type="button" class="ghost" id="btnNewOrder" hidden>+ Order baru</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="receiptWrap" class="receipt-wrap" hidden tabindex="-1"></div>
+    </section>
+
+    <!-- ===== STOK ===== -->
+    <section class="seksi" id="seksi-stok">
+      <div class="dashBar"><h2>Manajemen Produk</h2><button id="gridToggle" class="sm ghost">Grid</button></div>
+      <p class="sub">Cari produk dan periksa stok, harga, serta masa kedaluwarsa.</p>
+      <div class="toolbar">
+        <div class="field searchfield">
+          <label class="sr-only" for="stokSearch">Cari produk</label>
+          <input id="stokSearch" type="search" placeholder="Cari nama / kategori…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="sr-only" for="stokKat">Filter kategori produk</label>
+          <select id="stokKat" aria-label="Filter kategori produk">
+            <option value="">Semua kategori</option>
+            <option value="kurma">Kurma</option><option value="coklat">Coklat</option><option value="herbal">Herbal</option><option value="parfum">Parfum</option><option value="ihram">Ihram</option><option value="oleh-oleh">Oleh-oleh</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="sr-only" for="stokSort">Urutkan produk</label>
+          <select id="stokSort" aria-label="Urutkan produk">
+            <option value="nama">Nama A-Z</option>
+            <option value="stokDesc">Stok terbanyak</option>
+            <option value="stokAsc">Stok tersedikit</option>
+            <option value="harga">Harga termurah</option>
+          </select>
+        </div>
+        <div class="field" data-gate="owner">
+          <label class="sr-only" for="stokFilter">Filter status produk</label>
+          <select id="stokFilter" aria-label="Filter status produk">
+            <option value="all">Semua status</option>
+            <option value="aktif">Aktif</option>
+            <option value="nonaktif">Nonaktif</option>
+          </select>
+        </div>
+        <select id="availability" aria-label="Filter stok"><option value="">Semua stok</option><option value="ready">Tersedia</option><option value="low">Stok rendah</option><option value="empty">Habis</option></select>
+        <select id="expiryFilter" aria-label="Filter EXP"><option value="">Semua EXP</option><option value="soon">EXP ≤ 30 hari</option><option value="expired">Kedaluwarsa</option><option value="none">Tanpa tanggal</option></select>
+        <button class="ghost" type="button" id="refresh">Muat ulang</button>
+        <button class="ghost" type="button" id="btnAddProd" data-gate="owner" aria-expanded="false" aria-controls="addProd" hidden>+ Tambah produk</button>
+        <span class="spacer"></span><span class="muted" id="stokCount" aria-live="polite"></span>
+      </div>
+      <form id="beliForm" data-gate="owner" novalidate aria-label="Catat pembelian stok">
+        <div class="field">
+          <label class="label" for="beliProduk">Beli stok</label>
+          <select id="beliProduk" required></select>
+        </div>
+        <div class="field">
+          <label class="label" for="beliQty">Jumlah</label>
+          <input id="beliQty" type="number" min="1" step="1" value="1" required>
+        </div>
+        <label class="field">EXP (opsional)<input type="date" id="beliExp"></label>
+          <button type="submit" class="sm">Catat pembelian</button>
+      </form>
+      <form id="addProd" hidden novalidate>
+        <div class="card" style="margin-bottom:16px">
+          <h3 id="addProdTitle">Tambah produk baru</h3>
+          <div id="addProdErr" class="errsummary" role="alert" tabindex="-1" hidden></div>
+          <div class="formgrid">
+            <div class="field" data-field="npNama">
+              <label class="label" for="npNama">Nama produk *</label>
+              <input id="npNama" name="nama" required aria-required="true" autocomplete="off" aria-describedby="npNamaErr">
+              <p class="ferr" id="npNamaErr" hidden></p>
+            </div>
+            <div class="field" data-field="npKat">
+              <label class="label" for="npKat">Kategori *</label>
+              <select id="npKat" name="kategoriDasar" required aria-required="true" aria-describedby="npKatErr">
+                <option value="kurma">kurma</option><option value="coklat">coklat</option><option value="herbal">herbal</option><option value="parfum">parfum</option><option value="ihram">ihram</option><option value="oleh-oleh">oleh-oleh</option>
+              </select>
+              <p class="ferr" id="npKatErr" hidden></p>
+            </div>
+            <div class="field" data-field="npSatuan">
+              <label class="label" for="npSatuan">Satuan *</label>
+              <select id="npSatuan" name="satuan" required aria-required="true" aria-describedby="npSatuanErr">
+                <option value="pack">pack</option><option value="kain">kain</option><option value="kg">kg</option><option value="goni">goni</option><option value="botol">botol</option><option value="dus">dus</option><option value="jerigen">jerigen</option>
+              </select>
+              <p class="ferr" id="npSatuanErr" hidden></p>
+            </div>
+            <div class="field" data-field="npStok">
+              <label class="label" for="npStok">Stok</label>
+              <input id="npStok" name="stok" type="number" inputmode="numeric" min="0" step="1" value="0" aria-describedby="npStokErr">
+              <p class="ferr" id="npStokErr" hidden></p>
+              <label id="batchLabel">Batch<select id="npBatch"></select></label>
+              <label id="expLabel">EXP (opsional)<input id="npExp" type="date"></label>
+              <label id="newExpLabel" hidden>EXP tambahan stok<input id="newExp" type="date"></label>
+            </div>
+            <div class="field" data-field="npKemasan">
+              <label class="label" for="npKemasan">Kemasan / porsi (opsional)</label>
+              <input id="npKemasan" name="kemasanPorsi" placeholder="mis. 1 pack isi 12" autocomplete="off">
+            </div>
+            <div class="field" data-field="npHarga">
+              <label class="label" for="npHarga">Harga jual dasar (Rp)</label>
+              <input id="npHarga" name="hargaDasar" type="number" inputmode="numeric" min="0" step="1" placeholder="opsional" aria-describedby="npHargaErr">
+              <p class="ferr" id="npHargaErr" hidden></p>
+            </div>
+            <div class="field" data-field="npModal">
+              <label class="label" for="npModal">Harga modal (Rp) — internal</label>
+              <input id="npModal" name="hargaModal" type="number" inputmode="numeric" min="0" step="1" placeholder="opsional" aria-describedby="npModalHint npModalErr">
+              <small class="hint" id="npModalHint">Data internal — tidak dikirim ke kasir atau bot.</small>
+              <p class="ferr" id="npModalErr" hidden></p>
+            </div>
+          </div>
+          <p class="hint" id="npMargin" aria-live="polite" hidden></p>
+          <details class="tierbox">
+            <summary class="label">
+              <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Harga grosir / tier (opsional)
+            </summary>
+            <div id="npTiers" style="margin-top:10px"></div>
+            <button class="sm ghost" type="button" id="btnAddTier">+ tambah tier</button>
+          </details>
+          <details class="tierbox" id="npUnitsBox" hidden>
+            <summary class="label">
+              <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Satuan tambahan / konversi (opsional)
+            </summary>
+            <div id="npUnits" style="margin-top:10px"></div>
+            <div class="toolbar" style="margin:8px 0 0">
+              <div class="field"><label class="label" for="unitNama">Nama satuan</label>
+                <input id="unitNama" maxlength="30" placeholder="mis. goni" autocomplete="off"></div>
+              <div class="field"><label class="label" for="unitFaktor">Faktor (satuan dasar)</label>
+                <input id="unitFaktor" type="number" min="1" step="1" inputmode="numeric" value="1"></div>
+              <div class="field"><label class="label" for="unitHarga">Harga override (Rp, opsional)</label>
+                <input id="unitHarga" type="number" min="0" step="1" inputmode="numeric" placeholder="kosong = dasar × faktor"></div>
+              <button class="sm ghost" type="button" id="btnAddUnit">+ tambah satuan</button>
+              <button class="sm ghost" type="button" id="btnCancelUnit" hidden>Batal</button>
+            </div>
+            <p class="ferr" id="unitErr" hidden></p>
+          </details>
+          <div class="toolbar" style="margin:14px 0 0">
+            <button class="sm" type="submit" id="btnSaveProd">Simpan produk</button>
+            <button class="sm ghost" type="button" id="btnCancelProd">Batal</button>
+          </div>
+        </div>
+      </form>
+      <div id="stok"></div>
+    </section>
+
+    <!-- ===== LAPORAN (owner) ===== -->
+    <section class="seksi" id="seksi-laporan">
+      <h2>Laporan Keuangan</h2>
+      <p class="sub">Selisih = omzet dikurangi pengeluaran. Laba kotor menggunakan modal barang terjual. Modal transaksi lama mengikuti data katalog jika belum tersimpan.</p>
+      <div class="toolbar">
+        <div class="field"><label class="label" for="rper">Periode</label>
+          <select id="rper"><option value="day">Harian</option><option value="month">Bulanan</option><option value="year">Tahunan</option></select></div>
+        <div class="field"><label class="label" for="rn">Jumlah</label>
+          <select id="rn"><option value="1">1</option><option value="7">7</option><option value="30" selected>30</option><option value="90">90</option></select></div>
+        <button id="gorep">Tampilkan</button>
+      </div>
+      <div id="rep"></div>
+    </section>
+
+    <!-- ===== LAPORAN PRODUK (FASE 18 — owner only) ===== -->
+    <section class="seksi" id="seksi-laporanProduk">
+      <h2>Laporan Produk</h2>
+      <p class="sub">Bandingkan penjualan dan laba produk antarperiode.</p>
+      <div class="toolbar">
+        <div class="field"><label class="label" for="pln">Hari terakhir</label>
+          <select id="pln"><option value="7">7</option><option value="30" selected>30</option><option value="90">90</option></select></div>
+        <div class="field"><label class="label" for="plurut">Urutkan</label>
+          <select id="plurut"><option value="omzet" selected>Omzet</option><option value="qty">Qty</option><option value="laba">Laba</option></select></div>
+        <button id="goprod">Tampilkan</button>
+      </div>
+      <div id="prodlap"></div>
+    </section>
+
+    <!-- ===== KAS — Pemasukan & Pengeluaran (FASE 19 — owner only) ===== -->
+    <section class="seksi" id="seksi-kas">
+      <h2 id="kasTitle">Kas</h2>
+      <p class="sub">Periksa arus kas sesuai jenis transaksi.</p>
+      <div class="toolbar">
+        <div class="field"><label class="label" for="kasPer">Rentang</label>
+          <select id="kasPer"><option value="1">Hari ini</option><option value="7">7 hari</option><option value="30" selected>30 hari</option><option value="90">90 hari</option></select></div>
+        <button class="ghost" id="gokas">Muat ulang</button>
+      </div>
+      <div id="kasTotal"></div>
+      <div id="kasList"></div>
+    </section>
+
+    <!-- ===== REKENING — master & transfer (FASE 19 — owner only) ===== -->
+    <section class="seksi" id="seksi-rekening">
+      <h2>Transfer Rekening</h2>
+      <p class="sub">Kelola saldo dan transfer antar rekening.</p>
+      <div class="card" style="margin-top:12px">
+        <form id="rekeningForm">
+          <div class="toolbar">
+            <div class="field"><label class="label" for="rekeningNama">Nama rekening</label>
+              <input id="rekeningNama" maxlength="50" placeholder="cth. BCA 1234" required></div>
+            <div class="field"><label class="label" for="rekeningMula">Saldo mula</label>
+              <input id="rekeningMula" type="number" value="0" step="1"></div>
+            <button class="primary" type="submit">Buka rekening</button>
+          </div>
+        </form>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <form id="rekeningTransfer">
+          <div class="toolbar">
+            <div class="field"><label class="label" for="rekeningDari">Dari</label><select id="rekeningDari"></select></div>
+            <div class="field"><label class="label" for="rekeningKe">Ke</label><select id="rekeningKe"></select></div>
+            <div class="field"><label class="label" for="rekeningJumlah">Jumlah</label>
+              <input id="rekeningJumlah" type="number" min="1" step="1" required></div>
+            <div class="field"><label class="label" for="rekeningCatatan">Catatan (opsional)</label>
+              <input id="rekeningCatatan" maxlength="200" placeholder="cth. setir dana grosir"></div>
+            <button class="primary" type="submit">Transfer</button>
+          </div>
+        </form>
+      </div>
+      <div id="rekeningList" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ===== RETUR — retur penjualan (FASE 19 — owner only) ===== -->
+    <section class="seksi" id="seksi-retur">
+      <h2>Retur Penjualan</h2>
+      <p class="sub">Pembatalan mengembalikan stok dan mencatat koreksi kas.</p>
+      <button class="ghost" id="goRetur" style="margin-top:8px">Muat ulang</button>
+      <div id="returList" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ===== RETUR PEMBELIAN + PENDANAAN (FASE 19 — owner only) ===== -->
+    <section class="seksi" id="seksi-returPembelian">
+      <h2>Retur Pembelian</h2>
+      <p class="sub">Retur ke pemasok mengurangi stok dan mencatat pengembalian dana.</p>
+      <div class="card" style="margin-top:12px">
+        <form id="returPembelianForm">
+          <div class="toolbar">
+            <div class="field"><label class="label" for="returPembelianProduk">Produk</label><select id="returPembelianProduk"></select></div>
+            <div class="field"><label class="label" for="returPembelianQty">Qty</label>
+              <input id="returPembelianQty" type="number" min="1" step="1" required></div>
+            <div class="field"><label class="label" for="returPembelianCatatan">Catatan (opsional)</label>
+              <input id="returPembelianCatatan" maxlength="200" placeholder="cth. retur ke supplier A"></div>
+            <button class="primary" type="submit">Retur pembelian</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="seksi" id="seksi-pendanaan">
+      <h2>Pendanaan</h2>
+      <p class="sub">Catat tambahan dana pemilik tanpa mengubah stok.</p>
+      <div class="card" style="margin-top:12px">
+        <form id="pendanaanForm">
+          <div class="toolbar">
+            <div class="field"><label class="label" for="pendanaanJumlah">Jumlah</label>
+              <input id="pendanaanJumlah" type="number" min="1" step="1" required></div>
+            <div class="field"><label class="label" for="pendanaanRekening">Rekening</label><select id="pendanaanRekening"></select></div>
+            <div class="field"><label class="label" for="pendanaanCatatan">Catatan (opsional)</label>
+              <input id="pendanaanCatatan" maxlength="200" placeholder="cth. modal toko bulan ini"></div>
+            <button class="primary" type="submit">Catat pendanaan</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== PURCHASE ORDER (FASE 19 — owner only) ===== -->
+    <section class="seksi" id="seksi-po">
+      <h2>Purchase Order</h2>
+      <p class="sub">Buat pesanan pembelian dan catat barang yang diterima.</p>
+      <div class="card" style="margin-top:12px">
+        <form id="poForm">
+          <div class="toolbar">
+            <div class="field"><label class="label" for="poSupplier">Supplier</label>
+              <input id="poSupplier" maxlength="50" placeholder="cth. Distributor A" required></div>
+            <div class="field"><label class="label" for="poProduk">Produk</label><select id="poProduk" required></select></div>
+            <div class="field"><label class="label" for="poQty">Qty</label>
+              <input id="poQty" type="number" min="1" step="1" required></div>
+            <div class="field"><label class="label" for="poHarga">Harga modal perkiraan (opsional)</label>
+              <input id="poHarga" type="number" min="0" step="1"></div>
+            <button class="primary" type="submit">Buat PO</button>
+          </div>
+        </form>
+      </div>
+      <div id="poList" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ===== PIUTANG (FASE 19 — owner only) ===== -->
+    <section class="seksi" id="seksi-piutang">
+      <h2>Piutang</h2>
+      <p class="sub">Pantau sisa tagihan dan tanggal jatuh tempo.</p>
+      <div class="card" style="margin-top:12px">
+        <form id="piutangForm">
+          <div class="toolbar">
+            <div class="field"><label class="label" for="piutangNama">Nama debitur</label>
+              <input id="piutangNama" maxlength="50" placeholder="cth. Aisyah / Pak Hasan" required></div>
+            <div class="field"><label class="label" for="piutangTotal">Jumlah utang</label>
+              <input id="piutangTotal" type="number" min="1" step="1" required></div>
+            <div class="field"><label class="label" for="piutangOrderId">Order tempo (opsional)</label>
+              <input id="piutangOrderId" type="number" min="1" step="1" placeholder="mis. 12"></div>
+            <div class="field"><label class="label" for="piutangCatatan">Catatan (opsional)</label>
+              <input id="piutangCatatan" maxlength="200"></div>
+            <button class="primary" type="submit">Catat piutang</button>
+          </div>
+        </form>
+      </div>
+      <div class="dashBar"><select id="debtState" aria-label="Status piutang"><option value="aktif">Piutang aktif</option><option value="lunas">Sudah lunas</option></select><a href="#/pelunasan">Catat pelunasan →</a></div>
+      <div id="piutangList" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ===== PELUNASAN (FASE 19 — owner only) ===== -->
+    <section class="seksi" id="seksi-pelunasan">
+      <h2>Pelunasan</h2>
+      <p class="sub">Catat pembayaran sebagian atau pelunasan penuh.</p>
+      <div class="card" style="margin-top:12px">
+        <form id="pelunasanForm">
+          <div class="toolbar">
+            <div class="field"><label class="label" for="pelunasanPiutang">Piutang</label><select id="pelunasanPiutang"></select></div>
+            <div class="field"><label class="label" for="pelunasanJumlah">Jumlah bayar</label>
+              <input id="pelunasanJumlah" type="number" min="1" step="1" required></div>
+            <div class="field"><label class="label" for="pelunasanCatatan">Catatan (opsional)</label>
+              <input id="pelunasanCatatan" maxlength="200" placeholder="cth. tunai via kasir"></div>
+            <button class="primary" type="submit">Catat pelunasan</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== TRANSAKSI & INVOICE (FASE 19 — owner only) ===== -->
+    <section class="seksi" id="seksi-transaksi">
+      <h2>Transaksi &amp; Invoice</h2>
+      <p class="sub">Terbitkan faktur untuk transaksi yang selesai.</p>
+      <div id="transaksiList" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ===== PENGATURAN (FASE 19 — owner only) ===== -->
+    <section class="seksi" id="seksi-pengaturan">
+      <h2>Pengaturan</h2>
+      <p class="sub">Kelola profil toko, batas stok, printer, dan akun staf.</p>
+      <div id="pengaturanList" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ===== OUTREACH ===== -->
+    <section class="seksi" id="seksi-outreach">
+      <h2>Promosi WhatsApp</h2>
+      <p class="sub">Periksa dan setujui pesan sebelum bot WhatsApp mengirimnya.</p>
+      <div class="toolbar">
+        <div class="field"><label class="label" for="ost">Status</label>
+          <select id="ost"><option value="pending">Menunggu</option><option value="approved">Disetujui</option><option value="sent">Terkirim</option><option value="rejected">Ditolak</option></select></div>
+        <button class="ghost" id="goout">Muat</button>
+        <button id="outbatch" data-gate="owner">Batch draft</button>
+      </div>
+      <div id="outkuota"></div>
+      <div id="outreach"></div>
+    </section>
+
+    <!-- ===== PROSPEK PPIU ===== -->
+    <section class="seksi" id="seksi-prospek">
+      <h2>Prospek PPIU</h2>
+      <p class="sub">Impor data agen dan periksa nomor WhatsApp sebelum membuat draf.</p>
+      <div class="card">
+        <h3>Import</h3>
+        <textarea id="prospimp" rows="3" placeholder="Import: satu prospek per baris — Nama|0812…|Wilayah (Sumut|Sumbar|Aceh|Riau)" style="width:100%"></textarea>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="ghost" id="impbtn" data-gate="owner">Import</button>
+          <button id="prospbatch" data-gate="owner">Draft 35B</button>
+        </div>
+      </div>
+      <div style="height:16px"></div>
+      <div id="prospects"></div>
+    </section>
+
+    <!-- ===== INSTAGRAM ===== -->
+    <section class="seksi" id="seksi-instagram">
+      <h2>Instagram</h2>
+      <p class="sub">Tinjau konten dan balasan Instagram sebelum menyetujuinya.</p>
+      <div class="toolbar">
+        <div class="field"><label class="label" for="igst">Status</label>
+          <select id="igPanel" aria-label="Jenis Instagram"><option value="content">Konten</option><option value="inbox">Inbox</option></select>
+          <select id="igst"><option value="pending">Menunggu</option><option value="approved">Disetujui</option><option value="sent">Terkirim</option><option value="rejected">Ditolak</option></select></div>
+        <button class="ghost" id="goig">Muat</button>
+        <button id="igbatch" data-gate="owner">Konten 35B</button>
+        <button class="ghost" id="igpoll" data-gate="owner">Cek inbox</button>
+      </div>
+      <div id="igkuota"></div>
+      <div id="igc"></div>
+      <div style="height:16px"></div>
+      <div id="igi"></div>
+    </section>
+  <section id="seksi-store" class="seksi"><h2></h2><div id="storeView"></div></section></main>
+</div>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+<script src="/features/account.js"></script>
+<script src="/features/dashboard.js"></script>
+<script src="/features/cashier.js"></script>
+<script src="/features/receipt.js"></script>
+<script src="/features/checkout.js"></script>
+<script src="/features/inventory.js"></script>
+<script src="/features/product-editor.js"></script>
+<script src="/features/reports.js"></script>
+<script src="/features/finance.js"></script>
+<script src="/features/procurement.js"></script>
+<script src="/features/payments.js"></script>
+<script src="/features/invoices.js"></script>
+<script src="/features/settings.js"></script>
+<script src="/features/outreach.js"></script>
+<script src="/features/prospects.js"></script>
+<script src="/features/instagram.js"></script>
+<script src="/features/router.js"></script>
+<script src="/features/events.js"></script>
+<script src="/features/boot.js"></script>
+<script src="/retail.js"></script>
+<dialog id="storeDialog"></dialog><script src="/v2.js"></script><script src="/workflow.js"></script><script src="/wa-desk.js"></script></body></html>

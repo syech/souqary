@@ -1,0 +1,145 @@
+@media screen{
+#main>.seksi{max-width:none;width:100%;min-width:0}
+#app{background:#f6f8f7;color:#172b25}
+.sidebar{background:#142b23;display:flex;flex-direction:column;min-width:0}
+.sidebar .nav{display:flex;flex-direction:column;flex:1;gap:4px}
+.sidebar .nav>a{display:flex;gap:11px;align-items:center;min-height:38px;font-weight:500;font-size:14px}
+.sidebar .nav>a .ico{margin:0;align-items:center;justify-content:center}
+.nav .ico svg{width:19px;height:19px}
+.nav>a.active::before{display:none}
+.nav small{letter-spacing:1.6px;font-size:10px;color:#b2c9bd;text-transform:uppercase;padding:15px 10px 5px}
+.nav a[data-nav=pengaturan]{margin-top:auto}
+#app.collapsed .nav small{display:none}
+#app .nav a.active{color:white;background:#24513f}
+#app.collapsed .nav>a{font-size:0}
+.storeTabs,.vTools,.vActions,#dashExtras{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.storeTabs{margin:10px 0 14px;border-bottom:1px solid var(--tan);gap:2px}
+.storeTabs a{color:#51685e;font-size:14px;padding:9px 12px;text-decoration:none;border-bottom:3px solid transparent}
+.storeTabs .current,.storeTabs a:hover{color:#126243;border-color:#147d59;font-weight:600}
+.vTools{margin:12px 0}
+.vTools input{flex:1;min-width:130px}
+.vResults tbody tr{cursor:pointer}
+.vResults td{overflow-wrap:anywhere}
+.vResults tbody tr:hover{background:#edf6f1}
+.vResults .tablewrap{overflow:visible}
+#storeDialog{padding:18px;width:min(460px,94vw);border-radius:16px}
+#storeDialog h3{margin:0;overflow-wrap:anywhere;flex:1}
+#storeDialog dl>div,#vLines>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--tan)}
+#storeDialog dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+#storeDialog dt{color:var(--muted);overflow-wrap:anywhere}
+#vForm{display:grid;gap:7px;margin-top:12px}
+#vForm input,#vForm select{display:block;margin:3px 0;height:39px}
+#vForm label{font-size:13px;min-width:0}
+#vError{color:#ae3425;font-size:13px;margin:8px 0}
+#vError:empty{display:none}
+.vActions:not(:empty){margin-top:12px}
+#beliForm{display:none!important}
+.vArrival{display:block;color:#51685e;font-weight:400}
+#kpiWrap button.kpi{display:grid;gap:6px;justify-content:stretch;text-align:left;height:auto;padding:13px 16px;border:1px solid #dce6df;border-radius:14px}
+#kpiWrap button.kpi:first-child{background:#e2f4eb}
+#kpiWrap button.kpi:hover{border-color:#147d59}
+#kpiWrap button.kpi .label{display:flex;align-items:center;gap:8px;font-size:14px;color:#476457;margin:0}
+#kpiWrap button.kpi strong{font-size:clamp(19px,1.55vw,28px);font-weight:650}
+#dashExtras{margin-top:9px}
+#dashExtras button{background:transparent;border:0;color:#176549}
+#seksi-stok>.dashBar h2{margin-right:auto}
+#seksi-stok>.dashBar{justify-content:flex-end}
+#app .kasirright{min-width:0}
+@media(min-width:1450px){
+#main{padding:16px 24px}
+#sideUser{right:24px;top:16px}
+#kasirProductList{gap:12px}
+.kasirlayout{grid-template-columns:minmax(0,1fr) clamp(420px,26vw,540px);gap:18px}
+#kasirProductList .pc-name,#kasirProductList .pc-price{font-size:16px;line-height:1.3}
+#kasirProductList .pc-stock,#kasirProductList small{font-size:13px}
+#kasirProductList .product-card{border-radius:15px}
+#trend svg{height:21dvh}
+#main #recent .saleRow,.rankRows>div{font-size:15px;padding:10px 0}
+#dashPanels,.kpis,#insights{gap:16px}
+#dashPanels>.card,#insights>.card{padding:18px}
+}
+@media(max-width:860px){
+#app.menuOpen .nav{flex-direction:column;flex-wrap:nowrap}
+#app:not(.menuOpen) .sidebar{display:none}
+#app.menuOpen .sidebar{height:calc(100dvh - 46px)}
+.sidebar .nav>a{min-height:30px}
+.storeTabs{margin:6px 0}.storeTabs a{padding:6px;font-size:12px}
+#kpiWrap button.kpi{padding:8px}
+#kpiWrap button.kpi .label{font-size:12px}
+#kpiWrap button.kpi strong{font-size:17px}
+#kpiWrap button.kpi:nth-child(n+5){display:none}
+[data-view=other] #kpiWrap button.kpi:nth-child(n+5){display:grid}
+#seksi-kasir .cashHead{gap:4px}
+#seksi-kasir .cashHead a{font-size:11px}
+.vTools input{flex-basis:100%}
+}
+}
+@media print{
+body:has(#storeDialog[open])>*:not(#storeDialog){display:none!important}
+#storeDialog[open],#storeDialog[open] .vPrint{display:block;visibility:visible!important;position:static;width:100%;max-height:none;overflow:visible;border:0}
+#storeDialog[open]>*:not(.vPrint){display:none!important}
+}
+
+@media screen{
+#kpiWrap button.kpi{background:white}
+#sideUser button[aria-label]{width:32px;padding:0;display:grid;place-items:center}
+#vHits{display:grid;gap:6px}
+#vHits button{justify-content:flex-start;white-space:normal;overflow-wrap:anywhere;height:auto;text-align:left}
+#main .storeTabs+.sub{margin-bottom:10px}
+@media(min-width:861px){
+#main #seksi-kasir>.cashHead,#main #seksi-stok>.dashBar:first-child{padding-right:265px}
+#seksi-stok .dashBar:first-child h2{font-size:21px}
+}
+@media(max-width:860px){
+#sideUser{gap:5px}
+#sideUser .name{max-width:68px}
+}
+}
+@media screen {
+.kasircust{position:relative}
+#customerMatches:not([hidden]){display:grid;gap:3px;background:white;border:1px solid #bad4c7;border-radius:10px;box-shadow:0 6px 22px #18382825;padding:5px;position:absolute;inset:100% 0 auto;z-index:20}
+#customerMatches button{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;height:34px}
+#orderOrigin{display:flex!important;align-items:center;justify-content:space-between;gap:10px;margin:6px 0!important}
+#orderOrigin select{width:49%}
+#creditPreview:not([hidden]){display:block;font-size:13px;line-height:1.35;padding:7px 9px;border-radius:8px;background:#e5f5eb;color:#155637}
+#creditPreview.limitExceeded{background:#fff0eb;color:#972d19}
+#storeDialog .line{gap:6px;overflow-wrap:anywhere}
+#storeDialog .line button{flex-shrink:0}
+#storeDialog .line button:first-child{margin-left:auto}
+#storeDialog dd{overflow-wrap:anywhere}
+#storeView .vTools select{width:auto;max-width:210px}
+#storeView .vTools input{min-width:120px;flex:1}
+#storeView td{overflow-wrap:anywhere}
+@media(max-height:800px){
+ #app .sidebar .nav>a{min-height:34px;padding-block:5px}
+ #app .sidebar .nav small{padding-block:6px 2px}
+ #checkout{width:min(570px,96vw);padding:10px 16px}
+ #checkout :is(input,select){max-height:34px}
+ #checkout .payHeader,#payStatus{margin:5px 0;padding-block:6px}
+ #checkout .kasirpay{margin:2px 0}
+ .storeTabs{margin:4px 0 8px}
+ .storeTabs a{padding:7px 10px}
+}
+}
+#incomeList{display:grid;gap:6px;margin-block:12px}
+#incomeList button{text-align:left;white-space:normal;height:auto;min-height:36px;overflow-wrap:anywhere}
+#dashExtras button{font-size:12px;padding-inline:7px}
+@media(min-width:861px) and (max-width:1210px){
+ .storeTabs a{padding-inline:8px;font-size:13px}
+ #dashExtras{gap:4px}
+}
+#main #custNama{font:inherit;font-size:13px;line-height:18px;resize:none;overflow:clip;box-sizing:border-box;field-sizing:content;min-height:32px;max-height:none;height:auto;min-width:0;width:100%;padding:6px 8px;overflow-wrap:anywhere}
+#main .kasircust:has(#custNama[data-long]) [data-kfield="custNama"]{flex-basis:100%;grid-column:1/-1}
+#main #checkout .kasircust:has(#custNama[data-long]) [data-kfield="custNo"]{grid-column:1/-1}
+#waEdit{display:grid;gap:10px;margin:12px 0}
+#waEdit label{font-size:13px;font-weight:600;display:grid;gap:4px}
+#waEdit textarea{width:100%;resize:none;overflow:clip;min-height:50px;field-sizing:content}
+.waBubble{background:#f3f6f5;border-radius:12px;padding:10px 14px;margin:10px 0;overflow-wrap:anywhere}
+.waBubble small{color:#456257}
+.waBubble p{white-space:pre-wrap;margin:5px 0}
+.waAnswer{background:#e0f3ea}
+#storeDialog:has(.waBubble),#storeDialog:has(#waEdit){width:min(600px,96vw)}
+#waRelease{font-size:12px}
+#storeDialog h3{overflow-wrap:anywhere;min-width:0}
+#storeDialog .vActions button{height:auto;white-space:normal;overflow-wrap:anywhere;min-height:32px}
+#storeDialog dd{white-space:pre-line}

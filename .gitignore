@@ -1,0 +1,45 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# node
+node_modules/
+*.log
+
+# build
+dist/
+
+# runtime data
+baileys/
+.baileys-session/
+.wa-status.json
+data/
+logs/
+/temp/
+/coverage/
+*.dump
+*.dump.partial
+*.tsbuildinfo
+
+# backups
+backups/
+
+# graphify output
+graphify-out/
+
+# OS
+.DS_Store
+Thumbs.db
+.wa-bot.lock
+
+# Local artifacts
+__pycache__/
+*.pyc
+test/**/results/
+test/**/REPORT.md
+*.bak
+*.backup
+*.sqlite*
+*.pem
+*.key

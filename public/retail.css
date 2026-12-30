@@ -1,0 +1,306 @@
+@media screen {
+#main textarea.visibleText{width:100%;min-height:68px;resize:none;overflow:clip;line-height:1.35;field-sizing:content}
+#main .draftcell{width:40%}
+#main .draftcell .pager:empty{display:none}
+#main .draftcell .pager button{min-height:26px;height:26px}
+#pengaturanList .card input{max-width:100%}
+#pengaturanList .card .sub{line-height:2.6}
+#pengaturanList .card .label{margin:0 0 8px!important}
+#seksi-instagram h3{margin:4px 0!important}
+@media(max-width:860px){
+  #main .seksi:not(#seksi-kasir)>.sub{font-size:12px;margin-bottom:6px}
+  #main .tablewrap td,#main .tablewrap th{padding:6px 5px;font-size:12px;overflow-wrap:anywhere}
+  #main .recordTable,#main .recordTable tbody{display:block;width:100%;min-width:0}
+  #main .recordTable thead{display:none}
+  #main .recordTable tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 8px;border-bottom:1px solid var(--tan)}
+  #main .recordTable td{border:none;text-align:left;white-space:normal;min-width:0;padding:3px}
+  #main .recordTable td:not(.actions)::before{content:attr(data-caption);display:block;color:#66756c;font-size:11px}
+  #main .recordTable td:is(.actions,.draftcell,[colspan]){grid-column:1/-1;width:100%}
+  #main .recordTable td[colspan]::before{display:none}
+  #main .recordTable td select{max-width:100%}
+  #main .recordTable .actions{gap:6px}
+  #main .seksi:not(#seksi-kasir) :is(button.sm,.toolbar button,.toolbar select){min-height:32px;height:32px;padding:4px 9px;font-size:13px}
+  #main .seksi:not(#seksi-kasir) .toolbar{gap:6px;margin:6px 0}
+  #main .toolbar .field{margin:0}
+  #main .tablewrap td.num{white-space:normal}
+  #main .panelTabs{gap:5px}
+  #main #pengaturanList .card input{display:block;width:100%}
+  #main #pengaturanList .sub{line-height:1.7}
+  #main .tablewrap .recordTable:has(.draftcell) td:not(.actions,.draftcell)::before{display:inline;margin-right:4px}
+  #main .recordTable:has(.draftcell) td:nth-child(4):not(.draftcell){grid-column:1/-1}
+  #main .recordTable:has(.draftcell) td:nth-child(2){grid-column:span 1}
+  #main .recordTable:has(.draftcell) td:nth-child(3){grid-column:1/-1}
+  #main .recordTable .draftcell textarea{font-size:14px}
+  #seksi-laporan #rep .card,#prodlap .card{padding:8px;font-size:12px}
+  #seksi-laporan #rep .card p,#prodlap .card p{margin:3px}
+  #seksi-instagram>.sub,#seksi-prospek>.sub,#seksi-outreach>.sub{display:none}
+}
+#dashView,.product-card .art{display:none}
+@media(min-width:1250px) and (min-height:690px){
+  #seksi-kasir #kasirProductList .product-card{padding-left:31%}
+  #kasirProductList .pc-top{position:absolute;right:3px;top:3px}
+  #kasirProductList .pc-cat{display:none}
+  #kasirProductList .pc-in{padding:1px 5px;font-size:10px}
+  #kasirProductList .pc-name{font-size:12px;-webkit-line-clamp:3}
+  .product-card .art{display:block;position:absolute;left:4%;width:24%;height:68%;border-radius:7px}
+  .pc-bottom{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:860px){
+  #dashView{display:block}
+  [data-view=trend] #dashPanels>article:last-child,[data-view=orders] #dashPanels>article:first-child,
+  #seksi-ringkasan:not([data-view=other]) .kpi:nth-child(n+5),
+  #seksi-ringkasan[data-view=other] #dashPanels{display:none}
+  #seksi-stok .stoktable,#seksi-stok .stoktable tbody{display:block;width:100%;min-width:0}
+  .stoktable thead{display:none}
+  #seksi-stok .stoktable tbody tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--tan)}
+  #seksi-stok #stok td{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;white-space:normal;min-width:0;border:0;padding:3px 7px}
+  #seksi-stok #stok td::before{content:attr(data-caption);color:#63796b;font-size:11px}
+  #seksi-stok #stok .prodcell{white-space:normal}
+  #seksi-stok #stok td.col-produk{grid-column:1/-1;max-width:none;width:auto}
+  #seksi-stok #stok .col-produk::before{display:none}
+  #seksi-stok #stok tr:has(.actioncell) td:nth-child(2){display:none}
+  #seksi-stok #stok .stoktable td:has(.empty){grid-column:1/-1}
+  #seksi-stok .toolbar .searchfield{flex:1 1 130px}
+  #seksi-stok #stokCount{display:none}
+  #seksi-stok #beliForm{flex-wrap:wrap}
+  #seksi-stok #beliForm input[type=date]{width:122px}
+  #addProd .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+:root{--bone:#f4f5f1;--field:#fff;--charcoal:#192821;--ink-deep:#18241f;--tan:#dce4dc;--tan-soft:#e7ece6;--muted:#5f7066;--blue:#176549;--r-pill:9px;--r-md:13px;--font-body:"Segoe UI",sans-serif;--font-label:"Segoe UI",sans-serif}
+body{background:#f4f5f1;color:#202721;font-family:var(--font-body)}
+#app,#main,.sidebar{height:100dvh;overflow:clip}
+#app.on:not(.collapsed){grid-template-columns:208px minmax(0,1fr)}
+.sidebar{padding:16px 10px;background:#18241f}
+.nav>a .ico,.nav summary .ico{display:inline-flex;vertical-align:middle}
+.nav>a .ico{margin-right:8px}
+.kpi>.retailIcon{float:right;color:#176549}
+.sidebar .brand{font-size:22px;font-weight:600;letter-spacing:-.7px}
+.sidebar .user{padding:10px 0;flex-wrap:wrap}
+.nav{margin-top:10px}.nav summary,.nav a{padding:8px 10px;border-radius:8px}
+.nav a.active,.nav summary:hover,.nav a:hover{background:#344d41;color:white}
+.navgroup-menu{padding-left:8px}
+#main{padding:14px 16px}
+.seksi>h2,.cashHead h2,.dashBar h2{font-size:24px;font-weight:650;letter-spacing:-.7px;margin:0}
+.seksi>.sub{font-size:13px;margin:4px 0 10px}
+.dashBar{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.dashBar a{color:#176549;font-weight:600;text-decoration:none}
+button,input,select,textarea,dialog{border-radius:9px}
+input,select,textarea{background:white;color:#202721;min-width:0}
+button:not(.ghost,.product-card,.pagenum,.switch,.sidebar-toggle,.errlink),button.pagenum.on{background:#176549;color:white}
+button:disabled{opacity:.55}
+.card,.kpi,.tablewrap,.kasirright{background:white;border:1px solid var(--tan);border-radius:14px;box-shadow:none}
+.card,.kpi{padding:14px;margin:0}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.kpi.accent{background:#e0f2e9}.kpi .value{font-size:clamp(17px,1.65vw,28px)}
+.kpi .label,.label{font-size:12px;text-transform:none;letter-spacing:0}
+#dashPanels{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+#dashPanels h3{font-size:17px;margin:0}
+#trend svg{width:100%;height:clamp(95px,17vh,190px)}
+#trend output{display:block;color:#176549;font-weight:600}
+#trend .dashBar{gap:0}#trend button{border:0;padding:0 3px;min-height:26px;height:26px}
+#recent .dashBar{padding:9px 0;border-bottom:1px solid var(--tan-soft);font-size:13px}
+#recent{margin:7px 0 12px}
+#mobileMenu,#mobileCart{display:none}
+#seksi-kasir .kasirright .orderrow .pr{grid-column:3/-1}
+#seksi-kasir .kasirright .orderrow .orow-name{grid-column:1/3}
+@media(min-width:861px) and (max-width:1190px){
+  #app.on:not(.collapsed){grid-template-columns:162px minmax(0,1fr)}
+  .sidebar .brand{font-size:17px}
+  #kasirProductList .pc-name{font-size:11.5px}
+  #kasirProductList .pc-top{display:none}
+  .kasirpick{grid-template-columns:1fr 110px 110px}
+  #kasirProductList .pc-price{font-size:12px}
+  #kasirProductList .pc-bottom{flex-direction:column;align-items:flex-start}
+}
+
+.cashHead{margin-bottom:9px;justify-content:flex-start;flex:none}.cashHead h2{margin-right:auto}
+#seksi-kasir.on{display:flex;flex-direction:column;height:100%}
+.kasir-card{background:transparent;border:0;padding:0;border-radius:0}
+.kasirlayout{grid-template-columns:minmax(0,1fr) clamp(340px,28vw,420px);grid-template-rows:minmax(0,1fr);gap:12px}
+.kasirleft{border:0;padding:0}.kasirleft .fieldset{padding:0;border:0;min-width:0;margin:0}
+.kasirleft legend{display:none}.kasirpick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+.kasirpick .field{min-width:0;margin:0}.kasirpick select,.kasirpick input{width:100%;height:36px;font-size:13px}
+#kasirPickHint{margin:4px 0;font-size:12px}
+#kasirProductList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:8px;margin-top:3px}
+#kasirProductList .product-card{height:100%;min-height:0;background:white;padding:7px 9px;border-radius:12px;justify-content:center;gap:4px;position:relative}
+#kasirProductList .product-card:hover,#kasirProductList .in-cart{border-color:#176549;background:#eaf5ed}
+.pc-stock,.pc-cat{font-size:11px;letter-spacing:0;text-transform:none}
+.pc-cta{display:none}.pc-name{font-weight:600;overflow-wrap:anywhere}
+.pc-price{font-weight:650;color:#176549;font-size:13px}
+.pc-bottom{flex-wrap:wrap;margin:0;gap:2px}
+.kasirright{display:flex;flex-direction:column;gap:8px;padding:14px}
+.kasirright>*{flex:none}.kasirright .orderlist{flex:1;min-height:0;overflow-y:auto}
+.kasirright .fieldset{padding:0;border:0;margin:0}
+.kasirright .kasircust input{width:100%}
+.consent{display:flex;align-items:center;gap:6px;font-size:12px}
+.kasirright .consent input{width:16px;height:16px;accent-color:#176549}
+.kasirright .orderrow{display:grid;grid-template-columns:minmax(0,1fr) 30px 42px 30px 32px;gap:6px 0;padding:10px 0;align-items:center}
+.kasirright .orderlist{padding-right:5px}
+#items .itemRate{grid-area:2/1;color:#52695e;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#items .itemRate .u{width:auto;max-width:100%;height:28px;min-height:0;padding:0 2px;border:0;background:transparent;color:#176549;font-size:12px;font-weight:600}
+#items .orderrow .pr{font-size:13px;font-weight:650}
+#items .orow-name{padding-right:6px;overflow-wrap:anywhere}
+#items .orderrow :is(.qtyStep,.q,.orow-del){height:30px;min-height:30px;padding:0;box-shadow:none;border-color:#cbdcd3}
+#items .qtyStep{background:#f0f6f2;color:#176549;font-size:16px}
+#items .qtyStep:first-of-type{border-radius:8px 0 0 8px}
+#items .q+.qtyStep{border-radius:0 8px 8px 0}
+#items .orderrow .q{border-radius:0;border-inline:0;font-weight:600}
+#items .orderrow .q:focus{outline-offset:-2px}
+#items .orderrow .orow-del{justify-self:end;border:0;background:transparent;color:#a83932;font-size:18px}
+#items .qtyStep:hover{background:#d5ebdf}
+#items .orow-del:hover{background:#ffefed}
+.orow-name{grid-column:1/3;white-space:normal;font-weight:600}
+.orderrow .pr{grid-column:3/6;grid-row:1;text-align:right}
+.orderrow .q+.qtyStep{grid-row:2;grid-column:4}
+.orderrow .orow-del{grid-row:2;grid-column:5}
+.orderrow .qtyStep:first-of-type{grid-row:2;grid-column:2}
+.orderrow .q{grid-row:2;grid-column:3;width:100%;text-align:center;appearance:textfield}
+.orderrow .q::-webkit-inner-spin-button{appearance:none}
+.orderrow .qtyStep,.orderrow .orow-del{min-width:30px;padding:1px 6px}
+.kasirright .kasirmeta{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kasirmeta .field{margin:0}.kasirtotal .grand{font-size:22px}
+.kasirright .toolbar{margin:0!important}
+#payOpen,#checkout #go{height:44px;width:100%;font-size:16px}
+dialog{border:1px solid var(--tan);padding:20px;width:min(440px,93vw);max-height:none;overflow:visible;color:var(--charcoal)}
+dialog::backdrop{background:#12271f77}
+dialog>button,dialog select,dialog input{width:100%;margin:5px 0}
+#checkout{width:min(460px,95vw);padding:clamp(12px,2.5vh,20px);border-radius:16px}
+#checkout h3{margin:0;font-size:19px}
+.payHeader,#payStatus,.receiptState{background:#e6f4ed;color:#15573e;border-radius:10px}
+.payHeader{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px;margin:12px 0;font-size:14px}
+#paySum{font-size:clamp(20px,5vw,26px);font-weight:650}
+#checkout .payChoices,#checkout .kasircust,#checkout .quickpay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#checkout .field,#checkout label{margin:0;min-width:0;font-size:13px;color:#364e44;display:block}
+#checkout .payChoices>label,#checkout .payChoices>.field,#checkout .kasircust>.field{display:flex;flex-direction:column;justify-content:flex-end;line-height:18px}
+#checkout .payChoices label.label,#checkout .kasircust label.label{margin:0}
+#checkout .payChoices:has(.field[hidden]){grid-template-columns:1fr}
+#checkout .payChoices select{padding-inline:5px}
+#receiptWrap .receipt-items tr{background:transparent}
+#checkout :is(select,input){height:40px;min-width:0;padding:6px 8px;font-size:14px}
+#checkout #btnSaveCust{display:none}
+#checkout #uangDibayar{font-size:18px;font-weight:600}
+#checkout .quickpay button{height:34px;font-size:13px;padding:2px}
+#payStatus{padding:10px;margin:10px 0;font-size:14px;font-weight:600}
+#payStatus[data-state=info]{background:#f1f4f2;color:#40564b}
+#payStatus[data-state=due],.receiptState.due{background:#fff1da;color:#89440c}
+.receiptState{display:inline-block;padding:5px 12px;font-size:13px;margin-top:8px}
+#receiptWrap{padding:10px}
+#receiptWrap .receipt{max-height:calc(100dvh - 20px);margin:0}
+#receiptWrap .receipt-actions{display:grid;grid-template-columns:1fr 1fr;padding:12px}
+.receipt-actions .spacer{display:none}
+#btnCloseReceipt{grid-area:1/2;justify-self:end}
+#receiptWrap .receipt-wa-row{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
+#receiptWrap .receipt-actions button{height:auto;min-height:34px;white-space:normal;padding:5px 7px}
+#receiptWrap .receipt-body{padding:14px;background:white}
+#receiptWrap .receipt-items{min-width:0}
+#receiptWrap .ri-name,#receiptWrap .ri-detail{white-space:normal;overflow-wrap:anywhere}
+#receiptWrap .receipt-totals .receipt-kurang{font-size:15px;border-top:1px dashed var(--tan);margin-top:6px;padding-top:8px}
+#receiptWrap .receipt-kurang b{font-weight:700}
+@media(max-height:540px){
+  #checkout{padding:8px 12px;width:min(610px,96vw)}
+  #checkout .payHeader,#payStatus{margin:4px 0;padding:4px 8px}
+  #checkout :is(select,input),#checkout .quickpay button,#checkout #go{height:31px;min-height:30px;margin:2px 0}
+  #checkout .quickpay{gap:3px}
+  #checkout .kasirpay{margin:0}
+}
+#seksi-stok>.sub{display:none}
+#seksi-stok>.toolbar{margin:10px 0;gap:6px}
+#seksi-stok #beliForm input[type=date]{width:140px}
+#stok .stoktable td{padding:7px 8px}.stoktable th{background:#eaf0e9}
+.dateTag{display:block;color:#176549;font-size:11px}.dateTag.warn{color:#994b15}
+.stockCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stockCards h3{font-size:15px;margin:6px 0}.stockCards .dashBar{margin-top:8px}
+#addProd>.card{max-height:none;overflow:visible}
+#addProd label input,#addProd label select{display:block;width:100%}
+.tablewrap{overflow:visible}table{max-width:100%}
+#toasts{z-index:9999}
+@media(max-height:760px),(max-width:1180px){
+#kasirProductList .product-card{padding:4px 6px;gap:1px}
+.pc-price small,.pc-top .pc-cat{display:none}.pc-top{position:absolute;right:3px;top:0}
+#kasirProductList .pc-top .pc-in{padding:2px 4px;height:15px}
+#kasirProductList .pc-top{min-height:0}
+.pc-in{font-size:10px}
+.pc-name{font-size:12px;-webkit-line-clamp:3}.pc-bottom{font-size:11px}.pc-stock{font-size:10px}
+.kasirright{padding:8px;gap:4px}.kasirright .kasirtotal .grand{font-size:18px}
+}
+@media(max-width:860px){
+#app.on,#app.on:not(.collapsed),#app.on.collapsed{grid-template-columns:minmax(0,1fr)}
+#main{padding:48px 9px 8px}
+#mobileMenu{display:block;position:absolute;top:6px;left:10px;height:34px;min-height:34px}
+.sidebar{display:none}
+.menuOpen .sidebar{display:flex;position:fixed;z-index:55;top:46px;left:0;width:245px;flex-direction:column;align-items:stretch;flex-wrap:nowrap;height:calc(100dvh - 46px)}
+.menuOpen .sidebar-head{display:none}
+.menuOpen .sidebar{padding-block:8px;gap:0}
+.menuOpen .user{padding:5px 0}
+.menuOpen .user button{min-height:30px}
+.menuOpen .nav{margin-top:0;flex-direction:column;flex-wrap:nowrap;gap:1px}.menuOpen .nav a{min-height:28px}
+.menuOpen .user{display:flex}
+#mobileCart{display:block}
+.cashHead h2{display:none}.cashHead{gap:6px;justify-content:space-between;font-size:12px}
+.cashHead{gap:3px}.cashHead button.sm{font-size:11px;padding:3px 6px}
+.cashHead button,.kasirright button.sm,.kasirpick select,.kasirpick input{height:32px;min-height:32px;padding:3px 8px;font-size:12px}
+.kasirlayout{grid-template-columns:1fr}.kasirleft{padding:0;overflow:visible}
+#seksi-kasir:not(.cartOnly) .kasirright,.cartOnly .kasirleft{display:none}
+#kasirProductList{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+.kasirpick{grid-template-columns:1fr 1fr}.kasirpick .searchfield{grid-column:1/-1}
+.kpis,.stockCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#dashPanels{grid-template-columns:1fr}.kpi{padding:7px}.kpi .note{font-size:11px}
+#seksi-ringkasan>.sub,#ringkasanNote{display:none}
+#seksi-stok .toolbar>*{min-width:0;max-width:100%}
+#seksi-stok input,#seksi-stok select,#seksi-stok button{font-size:12px;min-height:28px;padding:4px}
+#seksi-stok #beliForm select{width:130px}.pagenum{min-height:28px!important}
+}
+}
+
+@media screen {
+#main{position:relative}
+#sideUser{position:absolute;top:12px;right:16px;display:flex;gap:10px;align-items:center;font-size:14px;z-index:2}
+#sideUser .name{font-weight:650;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+#sideUser .role{display:none}
+#sideUser button{background:white;color:#21563f;border-color:#ccdcd2}
+#sidebarToggle{width:40px;height:40px;padding:0;color:white;background:transparent;border:none;box-shadow:none}
+#sidebarToggle:hover{background:#345043}
+.sidebar-head{align-items:center}
+#app.collapsed .nav :is(a,summary){display:flex;align-items:center;justify-content:center;gap:0;height:42px;padding:0}
+#app.collapsed .nav :is(a,summary) .ico{display:grid;place-items:center;margin:0}
+#app.collapsed .nav a.active::before{display:none}
+#app.collapsed .nav details a{display:none}
+#dashPanels>.card,.ranking.card{margin:0;min-width:0}
+#insights{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-top:12px}
+#ringkasanNote{display:none}
+.kpi[role=button]{cursor:pointer}
+.kpi[role=button]:is(:hover,:focus-visible){border-color:#176549;box-shadow:0 2px 8px #17654919}
+#main .saleRow{width:100%;border:0;border-radius:0;box-shadow:none;padding:9px 0;height:auto;min-height:34px;font-weight:400;color:inherit;font-size:14px;text-align:left;white-space:normal;flex-wrap:nowrap;border-bottom:1px solid #e4ebe6}
+.saleRow b{max-width:62%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.saleRow span{overflow-wrap:anywhere}
+#main .saleRow:hover{background:#edf7f1}
+.cancelled{color:#aa3927}
+.pastReceipt{white-space:pre-wrap;overflow-wrap:anywhere;max-height:65dvh;overflow:auto;line-height:1.55}
+.ranking h3{font-size:16px;margin:0}
+.ranking a{font-size:13px}
+.rankRows{margin-top:6px;font-size:14px}
+.rankRows>[hidden],#main .saleRow[hidden],#dashDetail [hidden]{display:none!important}
+.rankRows>div{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:7px 0;overflow-wrap:anywhere}
+.rankRows>div+div{border-top:1px solid #edf0ec}
+.rankRows small,.metrics span{color:#53685e;font-size:13px}
+.rankRows b{min-width:9ch;text-align:right;font-variant-numeric:tabular-nums}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.metrics>div{background:white;border:1px solid var(--tan);padding:10px 12px;border-radius:12px}
+.metrics>div:nth-child(3){background:#e0f2e9}
+.metrics strong{display:block;margin-top:4px;font-size:16px}
+:is(#rep,#prodlap) .ranking{margin-top:10px}
+:is(#rep,#prodlap) th:not(:first-child){text-align:right}
+:is(#rep,#prodlap) td{font-variant-numeric:tabular-nums;padding-block:8px}
+@media(min-width:861px){
+#seksi-kasir>.cashHead,#seksi-stok>.dashBar:first-child{padding-right:196px}
+}
+@media(max-width:860px){
+#sideUser{top:5px;right:10px}
+#seksi-ringkasan:not([data-view=other]) #insights{display:none}
+#insights{grid-template-columns:1fr}
+.metrics{grid-template-columns:1fr 1fr}
+.metrics>div{padding:6px}
+.metrics strong,.rankRows{font-size:13px}
+.rankRows>div{gap:6px}
+}
+}

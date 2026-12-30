@@ -1,0 +1,593 @@
+// FASE 1 — Skema inti Bawazier POS (spesifikasi: bawazier-ai-agent-spec.md)
+// Uang: INT (rupiah, tanpa desimal). qty: INT.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ------------------------------------------------------------------
+// KATALOG
+// ------------------------------------------------------------------
+
+model Product {
+  id            Int          @id @default(autoincrement())
+  nama          String
+  kategoriDasar String      @map("kategori_dasar") // kurma | coklat | herbal | parfum | ihram | oleh-oleh
+  satuan        String // kg | goni | pack | botol | set
+  deskripsi     String?
+  foto          String?
+  kemasanPorsi  String?     @map("kemasan_porsi") // mis. "1 pack = 20 pcs"
+  stok          Int        @default(0)
+  hargaDasar    Int?       @map("harga_dasar") // fallback kalau tier tidak match
+  hargaModal    Int?      @map("harga_modal") // FASE 4: harga modal (internal-only — jangan bocor ke customer)
+  aktif         Boolean   @default(true) // FASE 9: nonaktif → tak dijual (kasir & bot WA), tetap tampil di dashboard owner
+  tiers         PriceTier[]
+  tags          ProductTag[]
+  orderItems    OrderItem[]
+  bundleItems   PaketBundleItem[]
+  batches       ProductBatch[] // FASE 20 T2: rincian stok per batch (FEFO)
+  units         ProductUnit[] // FASE 20 T3: satuan tambahan (kelipatan satuan dasar)
+
+  @@map("products")
+}
+
+// retail vs grosir otomatis by qty — harga tertinggi tier yang qty-nya >= qty pesanan
+model PriceTier {
+  id        Int     @id @default(autoincrement())
+  productId Int    @map("product_id")
+  qtyMinimum Int   @map("qty_minimum") // minimum quantity untuk dapat harga ini
+  harga     Int // rupiah per satuan
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@unique([productId, qtyMinimum])
+  @@map("price_tiers")
+}
+
+// FASE 20 T2 — Batch stok + FEFO (first-expired, first-out).
+// Product.stok tetap sumber kebenaran TOTAL (invariant: stok == SUM(batch.qty));
+// batch = rincian (masukan + kadaluwarsa). Keluar mengambil batch terkadaluwarsa-dulu
+// (NULL terakhir), tie → masuk terlama → id terkecil (lihat lib/batch.mjs).
+model ProductBatch {
+  id          Int       @id @default(autoincrement())
+  productId   Int      @map("product_id")
+  kode        String   @map("kode") // e.g. "KURMA-26A", "AWAL" (backfill), "D-YYYYMMDD" (default harian)
+  masuk       DateTime @default(now()) @map("masuk")
+  kadaluwarsa DateTime? @map("kadaluwarsa") // null = tidak ada kadaluwarsa (mis. parfum)
+  qty         Int      @default(0)
+  sumber      String?  @map("sumber") // "awal" | "PO#3" | "beli stok" | "manual" | "retur" | "opname"
+
+  product     Product  @relation(fields: [productId], references: [id])
+
+  @@unique([productId, kode])
+  @@index([productId, kadaluwarsa])
+  @@map("product_batches")
+}
+
+// FASE 20 T3 — Multi-satuan: 1 [nama] = [faktor] satuan dasar (integer > 0).
+// Stok & harga dasar SELALU dalam satuan dasar (Product.satuan).
+// harga = override per 1 [nama]; null = hargaDasar * faktor.
+model ProductUnit {
+  id        Int     @id @default(autoincrement())
+  productId Int     @map("product_id")
+  nama      String
+  faktor    Int
+  harga     Int?
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, nama])
+  @@map("product_units")
+}
+
+// tag bebas: manis, oleh-oleh, kurma, herbal, parfum, ihram, hadiah, dll
+model ProductTag {
+  productId Int    @map("product_id")
+  tag       String
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@id([productId, tag])
+  @@map("product_tags")
+}
+
+model ShippingRate {
+  id           Int    @id @default(autoincrement())
+  kotaTujuan   String @map("kota_tujuan")
+  beratBracket String @map("berat_bracket") // mis. "0-1kg", "1-5kg", "5-10kg"
+  ongkir       Int // rupiah
+
+  @@unique([kotaTujuan, beratBracket])
+  @@map("shipping_rates")
+}
+
+// katalog paket oleh-oleh siap jual (bukan dihitung dinamis — harga tetap)
+model PaketBundle {
+  id             Int               @id @default(autoincrement())
+  namaPaket      String            @map("nama_paket")
+  deskripsi      String?
+  harga          Int // rupiah per paket
+  cocokOrangMin  Int               @map("cocok_orang_min")
+  cocokOrangMaks Int               @map("cocok_orang_maks")
+  items          PaketBundleItem[]
+
+  @@map("paket_bundles")
+}
+
+model PaketBundleItem {
+  paketId   Int     @map("paket_id")
+  productId Int     @map("product_id")
+  qty       Int
+  paket     PaketBundle @relation(fields: [paketId], references: [id])
+  product   Product     @relation(fields: [productId], references: [id])
+
+  @@id([paketId, productId])
+  @@map("paket_bundle_items")
+}
+
+// ------------------------------------------------------------------
+// CUSTOMER & TRANSAKSI
+// ------------------------------------------------------------------
+
+model Customer {
+  id            Int      @id @default(autoincrement())
+  noWa          String   @unique @map("no_wa")
+  nama          String
+  tags          String[] // mis. ["pelanggan-setia", "grosir"]
+  totalBelanja  Int      @default(0) @map("total_belanja")
+  terakhirBeli  DateTime? @map("terakhir_beli")
+  orders        Order[]
+
+  @@map("customers")
+}
+
+model Order {
+  id              Int         @id @default(autoincrement())
+  tanggal         DateTime    @default(now())
+  customerId      Int?        @map("customer_id")
+  customer        Customer?   @relation(fields: [customerId], references: [id])
+  orderType       String      @map("order_type") // retail | grosir
+  channel         String      // kasir | wa
+  status          String      @default("completed") // completed | cancelled
+  total           Int // rupiah (subtotal + ongkir - diskon)
+  catatan         String?
+  diskon          Int         @default(0) // diskon manual kasir (UX)
+  metodeBayar     String      @default("tunai") @map("metode_bayar") // tunai | transfer | wa
+  uangDibayar     Int?        @map("uang_dibayar") // metode tunai: nominal dibayar (nullable)
+  items           OrderItem[]
+  invoice         Invoice? // FASE 19 T8: maks 1 invoice per order
+
+  @@index([tanggal])
+  @@map("orders")
+}
+
+// FASE 19 T8 — Invoice: dokumen formal per order (nomor INV-tahun-seq unik,
+// total disalin dari order saat terbit — riwayat tetap akurat walau order diamati ulang).
+model Invoice {
+  id        Int      @id @default(autoincrement())
+  orderId   Int      @unique @map("order_id")
+  order     Order    @relation(fields: [orderId], references: [id])
+  nomor     String   @unique // INV-2026-0001
+  total     Int // salinan order.total saat terbit
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("invoice")
+}
+
+// FASE 19 T9 — Konfigurasi sistem: key/value; nilai di DB mengganti env (fallback env/default).
+model Setting {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique // mis. LOW_STOCK_THRESHOLD, ORDER_MACET_HARI
+  value     String
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("settings")
+}
+
+// FASE 19 T9 — Profil toko (nama, alamat, nomor WA). Maksimal 1 baris.
+model StoreProfile {
+  id        Int      @id @default(autoincrement())
+  nama      String   @map("nama_toko")
+  alamat    String?  @map("alamat")
+  noWa      String?  @map("no_wa")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("store_profile")
+}
+
+// harga_saat_transaksi disimpan permanen — laporan historis tetap akurat walau harga berubah
+model OrderItem {
+  modalSaatJual Int? @map("modal_saat_jual")
+  id             Int     @id @default(autoincrement())
+  orderId        Int     @map("order_id")
+  productId      Int     @map("product_id")
+  qty            Int
+  hargaSatuan    Int     @map("harga_satuan") // harga per satuan dasar
+  hargaTransaksi Int     @map("harga_saat_transaksi") // total baris
+  satuanLabel    String? @map("satuan_label") // FASE 20 T3: snapshot nama satuan terpilih
+  satuanFaktor   Int?    @map("satuan_faktor") // snapshot faktor saat transaksi
+  order          Order   @relation(fields: [orderId], references: [id])
+  product        Product @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+// ------------------------------------------------------------------
+// KAS (LEDGER)
+// ------------------------------------------------------------------
+
+// FASE 19 — rekening (transfer rekening): saldo per rekening = saldo_mula +
+// total income − total expense dari ledger_entries yang punya rekening_id.
+model Rekening {
+  id        Int      @id @default(autoincrement())
+  nama      String   @unique
+  saldoMula Int      @default(0) @map("saldo_mula") // saldo pembuka
+  aktif     Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  entries   LedgerEntry[]
+
+  @@map("rekening")
+}
+
+model LedgerEntry {
+  kategori String?
+  id         Int      @id @default(autoincrement())
+  tanggal    DateTime @default(now())
+  tipe       String // income | expense
+  jumlah     Int // rupiah
+  catatan    String? // mis. "order#12", "beli stok kurma", "transfer Kas→BCA"
+  orderId    Int?     @map("order_id")
+  rekeningId Int?     @map("rekening_id") // FASE 19: null hanya utk entri lama sebelum backfill
+  rekening   Rekening? @relation(fields: [rekeningId], references: [id])
+
+  @@index([tipe, tanggal])
+  @@index([rekeningId])
+  @@map("ledger_entries")
+}
+
+// ------------------------------------------------------------------
+// WA GATEWAY (FASE 2)
+// ------------------------------------------------------------------
+
+// semua chat masuk/keluar tercatat (audit + bahan training nanti)
+model ChatLog {
+  id        Int      @id @default(autoincrement())
+  peerJid   String   @map("peer_jid")
+  arah      String // in | out
+  teks      String
+  aturan    String? // rule yang match: daftar | stok | harga | ongkir | llm | null
+  toolTrace Json?   @map("tool_trace") // FASE 3: jejak tool call LLM (audit anti-halusinasi)
+  waktu     DateTime @default(now())
+
+  @@index([peerJid, waktu])
+  @@map("chat_logs")
+}
+
+// balasan yang tertahan (koneksi turun / proses crash) — dikirim ulang saat pulih.
+// Menjamin: tidak ada pesan customer yang hilang.
+model PendingReply {
+  id        Int       @id @default(autoincrement())
+  peerJid   String    @map("peer_jid")
+  teksMasuk String    @map("teks_masuk") // pertanyaan asli — bisa diproses ulang bila crash sebelum jawaban jadi
+  balas     String? // jawaban yang sudah dibuat, belum terkirim
+  aturan    String? // daftar | stok | harga | ongkir | llm | null
+  toolTrace Json?    @map("tool_trace")
+  status    String    @default("pending") // pending | delivered
+  dibuat    DateTime  @default(now())
+  dikirim   DateTime?
+
+  @@index([status, dibuat])
+  @@map("pending_replies")
+}
+
+// ------------------------------------------------------------------
+// ACCESS CONTROL (sudah dibuat FASE 0.5 — diadopsi agar ter-version)
+// ------------------------------------------------------------------
+
+model Staff {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique
+  nama         String
+  passwordHash String   @map("password_hash")
+  role         String // owner | kasir
+  noWa         String?   @unique @map("no_wa") // FASE 4: nomor WA (format: 62xxx@s.whatsapp.net atau tanpa @) — utk mention di grup internal
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  lastLoginAt  DateTime? @map("last_login_at")
+  auditLogs    AuditLog[]
+
+  @@map("staff")
+}
+
+// FASE 19 — Piutang: tempo pelanggan & utang pihak ketiga (keputusan owner: keduanya).
+// Jumlah tersisa = jumlah - Σ pelunasan; pelunasan atomik + ledger income + audit.
+model Piutang {
+  id        Int         @id @default(autoincrement())
+  nama      String // debitur (pelanggan / pihak ketiga)
+  total     Int // jumlah utangan mula
+  jumlah    Int // sisa (turun saat pelunasan)
+  orderId   Int?      @map("order_id") // opsional: link order tempo
+  status    String    @default("aktif") // aktif | lunas
+  catatan   String?
+  createdAt DateTime  @default(now()) @map("created_at")
+  pelunasans Pelunasan[]
+
+  @@index([status])
+  @@map("piutang")
+}
+
+model Pelunasan {
+  id        Int      @id @default(autoincrement())
+  piutangId Int     @map("piutang_id")
+  piutang   Piutang @relation(fields: [piutangId], references: [id])
+  jumlah    Int
+  staffId   Int?    @map("staff_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([piutangId])
+  @@map("pelunasan")
+}
+
+// FASE 19 — Purchase Order: rencana beli ke supplier. 'received' = stok +qty atomik
+// (pembayaran stok terpisah lewat endpoint pembelian — di sini cuma rencana + stok masuk).
+model PurchaseOrder {
+  kontak String?
+  id        Int        @id @default(autoincrement())
+  supplier  String
+  status    String     @default("pending") // pending | received
+  createdAt DateTime   @default(now()) @map("created_at")
+  items     PoItem[]
+
+  @@index([status])
+  @@map("purchase_orders")
+}
+
+model PoItem {
+  diterima Int @default(0)
+  id        Int         @id @default(autoincrement())
+  poId      Int         @map("po_id")
+  po        PurchaseOrder @relation(fields: [poId], references: [id])
+  productId Int?        @map("product_id") // null = produk belum di katalog (nama saja). FK tak dibuat: kolom bebas (migration T7)
+  nama      String
+  qty       Int
+  harga     Int? // perkiraan harga modal
+
+  @@index([poId])
+  @@map("po_item")
+}
+
+model AuditLog {
+  id        BigInt     @id @default(autoincrement())
+  staffId   Int     @map("staff_id")
+  staff     Staff    @relation(fields: [staffId], references: [id])
+  aksi      String // create_order | update_stock | login | login_gagal | ...
+  target    String? // mis. "order#12", "product#7"
+  detail    Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([staffId, createdAt])
+  @@index([aksi, createdAt])
+  @@map("audit_log")
+}
+
+// ------------------------------------------------------------------
+// INTERNAL (FASE 4)
+// ------------------------------------------------------------------
+
+// reminder sekali-permintaan oleh staff ("2 menit lagi ingatkan ...").
+// Dibuat tool set_reminder (9B), di-fire scheduler cron tiap menit
+// (lib/cron-internal.mjs) → kirim ke grup, status pending→sent.
+model Reminder {
+  id           Int      @id @default(autoincrement())
+  pesan        String // isi pengingat
+  fireAt       DateTime @map("fire_at") // kapan dikirim
+  dibuatOleh   String?  @map("dibuat_oleh") // JID penyetel (audit)
+  status       String   @default("pending") // pending | sent
+  dibuat       DateTime @default(now())
+  terkirimAt   DateTime? @map("terkirim_at")
+
+  @@index([status, fireAt])
+  @@map("reminders")
+}
+
+// FASE 6 — Antrean outreach pelanggan lama. TANPA AUTO-KIRIM:
+// kandidat DETERMINISTIK dari DB (repeat-buy produk) → draft dibuat batch
+// (35B, fallback template) → status 'pending' → staff review/edit →
+// approve (rate-limit harian DB) → 'approved' → process bot WA mengambil
+// & mengirim → 'sent'. Pagar utama = manusia (risiko ban WA & tone brand).
+// FASE 7 — row outreach bisa milik customer (customerId) ATAU prospek B2B
+// (prospectId, agen travel PPIU). Persetujuan/rate-limit/outbox sama.
+model OutreachQueue {
+  id             Int       @id @default(autoincrement())
+  customerId     Int?      @map("customer_id")
+  prospectId     Int?      @map("prospect_id")
+  produk         String // produk yang repeat-buy (mis. "Set Ihram Pria"); prospek FASE 7: "B2B (agen travel PPIU)"
+  pola           String // tag pola beli, mis. "ihram_buyer" / FASE 7 "prospek_ppiu"
+  alasan         String // kriteria kandidat dari DB (mis. "3x order, terakhir 12 hari lalu")
+  pesan          String // draft pesan personalisasi (staff bisa edit sebelum approve)
+  status         String    @default("pending") // pending | approved | sent | rejected
+  dibuat         DateTime  @default(now())
+  disetujuiAt    DateTime?  @map("disetujui_at") // approval manusia (audit anti-ban WA)
+  disetujuiOleh  String?    @map("disetujui_oleh") // username staff yang approve
+  terkirimAt     DateTime?  @map("terkirim_at")
+
+  @@index([status, dibuat])
+  @@index([customerId, status])
+  @@index([prospectId, status])
+  @@map("outreach_queue")
+}
+
+// Antrean struk pembelian. POS menulis baris 'pending' OTOMATIS saat order
+// disimpan; proses bot WA (outbox) mengirim via socket lalu menandai
+// 'sent' / 'failed' (retry maks 3x). jid null = baris "group-only": order
+// tanpa nomor WA pelanggan → bot hanya mengirim notif ke grup internal.
+model WaOutbox {
+  id          Int       @id @default(autoincrement())
+  jenis       String    @default("receipt") // receipt
+  orderId     Int?      @map("order_id")
+  customerId  Int?      @map("customer_id")
+  jid         String?
+  pesan       String
+  status      String    @default("pending") // pending | sent | failed
+  percobaan   Int       @default(0)
+  error       String?
+  dibuat      DateTime  @default(now())
+  terkirimAt  DateTime? @map("terkirim_at")
+
+  @@index([status, dibuat])
+  @@index([orderId, jenis])
+  @@map("wa_outbox")
+}
+
+// FASE 7 — Prospek B2B: agen travel Umrah (sumber PPIU Kemenag / manual).
+// Alur: import → cek validitas WA (bot: fetchJid, cron) → draft 35B per agen
+// (jml kalimat berbeda antar agen) → outreach_queue 'pending' → approval
+// manual + rate-limit harian (FASE 6) → outbox bot WA → sent.
+// Wilayah target prospecting: Sumut, Sumbar, Aceh, Riau (keputusan spec).
+model Prospect {
+  id        Int       @id @default(autoincrement())
+  nama_agen String    @map("nama_agen")
+  no_hp     String    @unique @map("no_hp") // E.164 tanpa '+', mis. "62812…"
+  wilayah   String?   @map("wilayah") // Sumut | Sumbar | Aceh | Riau
+  status    String    @default("new") @map("status") // new | contacted | interested | converted | dead
+  sumber    String?   @map("sumber") // mis. "PPIU-Kemenag", "manual"
+  wa_valid  Boolean   @default(false) @map("wa_valid") // hasil cek fetchJid (bot) — hanya prospek valid boleh masuk antrian
+  cek_wa_at DateTime? @map("cek_wa_at")
+  dibuat    DateTime  @default(now()) @map("dibuat")
+  updated   DateTime  @updatedAt @map("updated")
+
+  @@index([status, wa_valid])
+  @@map("prospects")
+}
+
+// FASE 8 — Antrean konten harian Instagram (caption/story/reel idea).
+// Draft 35B mengikuti aturan brand (tone syar'i, tanpa musik, tanpa
+// angka/promo, catatan logo+caption di tiap gambar produk) → 'pending' →
+// approval manusia (pager utama, risiko disable Meta) → outbox posting
+// via Meta Graph API resmi. Mode DRY-RUN default (tanpa token): alur
+// E2E terverifikasi, posting simulasi. Rate-limit harian IG_DAILY_MAX
+// dibagi antara konten + balasan inbox.
+model IgContent {
+  id          Int       @id @default(autoincrement())
+  jenis       String // caption | story | reel_ide
+  topik       String // topik dari DB (nama produk) — AI tidak mengarang produk
+  alasan      String // konteks fakta dari DB (produk/kategori) — bukan AI
+  draft       String // draft caption/ide (staff bisa edit sebelum approve)
+  status      String    @default("pending") // pending | approved | sent | rejected
+  dibuat      DateTime  @default(now())
+  disetujuiAt DateTime?  @map("disetujui_at")
+  disetujuiOleh String?  @map("disetujui_oleh")
+  terkirimAt  DateTime?  @map("terkirim_at")
+  payload     Json? // hasil post live (media id / container id) utk retry crash-safe
+
+  @@index([status, dibuat])
+  @@index([topik, status])
+  @@map("ig_content")
+}
+
+// FASE 8 — Inbox Instagram (DM / komentar masuk + draft balasan 35B).
+// Polling: dry-run = fixture simulasi; live = Instagram Platform API
+// (conversations) + Graph API (comments). Balasan tetap lewat antrean:
+// 'pending' → approval manusia → outbox. `hash` = dedup antar polling.
+// Balasan mematuhi aturan brand: tanpa angka (harga → arahkan ke WA/kasir).
+model IgInbox {
+  id          Int       @id @default(autoincrement())
+  tipe        String // dm | comment
+  dari        String // username / nama akun (komentar: username)
+  ref         Json? // konteks live: {conversationId} | {mediaId, postTopik}
+  teks        String // teks masuk
+  hash        String  @unique // dedup: tipe|dari|teks
+  reply       String? // draft balasan 35B (fallback template)
+  sumber      String? // 35b | template
+  status      String    @default("pending") // pending | approved | sent | rejected
+  dibuat      DateTime  @default(now())
+  disetujuiAt DateTime?  @map("disetujui_at")
+  disetujuiOleh String?  @map("disetujui_oleh")
+  terkirimAt  DateTime?  @map("terkirim_at")
+
+  @@index([status, dibuat])
+  @@map("ig_inbox")
+}
+
+// pertanyaan analitis terbuka yang dieskalasi ke 35B (batch-load).
+// 9B di grup menjawab: "ini butuh waktu lebih" — baris dibuat di sini,
+// lalu dikerjakan batch 35B (hasil ditulis kembali + staff diberitahu).
+model AnalyticsRequest {
+  id             Int       @id @default(autoincrement())
+  pertanyaan     String // pertanyaan staff original
+  konteks        Json? // data pendukung (order id, periode, dsb)
+  status         String    @default("pending") // pending | done | failed
+  hasil          String? // jawaban 35B
+  diumumkan      Boolean   @default(false) @map("diumumkan") // cron bot sudah kirim hasil ke grup
+  dibuat         DateTime  @default(now())
+  diselesaikanAt DateTime?  @map("diselesaikan_at")
+  diumumkanAt    DateTime?  @map("diumumkan_at") // cron bot sudah mengirim hasil ke grup
+
+  @@index([status, dibuat])
+  @@map("analytics_requests")
+}
+
+model Supplier {
+  id Int @id @default(autoincrement())
+  nama String @unique
+  noWa String
+  alamat String?
+  @@map("suppliers")
+}
+
+model Penerimaan {
+  id Int @id @default(autoincrement())
+  kode String @unique
+  supplier String
+  kontak String?
+  nota String?
+  poId Int?
+  masuk DateTime
+  tempo DateTime?
+  total Int
+  sisa Int
+  rincian Json
+  @@map("penerimaan")
+}
+
+model SesiKas {
+  id Int @id @default(autoincrement())
+  staffId Int
+  rekeningId Int
+  aktif Int? @unique
+  awal Int
+  mulai DateTime @default(now())
+  selesai DateTime?
+  fisik Int?
+  harapan Int?
+  catatan String?
+  @@map("sesi_kas")
+}
+
+// Additive tables initialized by installStorage, shared by the web and WA processes.
+model WaSession {
+  peer String @id
+  state Json @default("{}") @db.JsonB
+  pausedUntil DateTime? @map("paused_until") @db.Timestamptz(6)
+  updated DateTime @default(now()) @db.Timestamptz(6)
+  @@map("wa_sessions")
+}
+model WaSeen {
+  peer String
+  messageId String @map("message_id")
+  pendingId Int? @map("pending_id")
+  @@id([peer,messageId])
+  @@map("wa_seen")
+}
+model PosRequest {
+  staff Int
+  requestId String @map("request_id")
+  orderId Int? @map("order_id")
+  @@id([staff,requestId])
+  @@map("pos_requests")
+}

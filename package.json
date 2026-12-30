@@ -1,0 +1,40 @@
+{
+  "name": "bawazier-pos",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Bawazier POS untuk kasir, persediaan, keuangan dan layanan pelanggan",
+  "scripts": {
+    "start": "node scripts/run-store.mjs",
+    "start:web": "node scripts/run-store.mjs --web-only",
+    "init:owner": "node scripts/init-owner.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@whiskeysockets/baileys": "^7.3.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.6.1",
+    "express": "^5.3.0",
+    "node-cron": "^4.6.2",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@prisma/prisma7@7.10.1": true,
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "prisma@6.19.3": true,
+    "@whiskeysockets/baileys@7.3.1": true,
+    "pino@9.14.0": true,
+    "pino@10.4.0": true,
+    "protobufjs@7.6.6": true,
+    "qrcode-terminal@0.12.0": true
+  },
+  "devDependencies": {
+    "prisma": "^6.19.3",
+    "vitest": "^5.1.2"
+  }
+}

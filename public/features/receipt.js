@@ -53,7 +53,7 @@ function buildReceiptTextClient(order, history=false) {
   const ongkir = Math.max(0, total - subtotal + diskon);
   const cust = order.customer;
   const lines = [];
-  lines.push('SOUQARY');
+  lines.push(window.desktopShop||'SOUQARY');
   lines.push('Struk Pembelian #' + order.id);
   lines.push('Tanggal: ' + receiptDateClient(order.tanggal));
   if (!history && staff?.username) lines.push('Kasir: ' + staff.username);
@@ -151,7 +151,7 @@ function renderReceipt(order) {
     '</div>' +
     '<div class="receipt-body" tabindex="0">' +
       '<div class="receipt-paper">' +
-        '<div class="receipt-head"><div class="receipt-brand">Souqary</div>' +
+        '<div class="receipt-head"><div class="receipt-brand">'+(window.desktopLogo?'<img width="38" height="38" alt="" src="'+esc(window.desktopLogo)+'"><br>':'')+esc(window.desktopShop||'Souqary')+'</div>' +
           '<div class="receipt-sub">Struk Pembelian</div><strong class="receiptState '+(kurang?'due':'')+'">'+paymentLabel(order)+'</strong></div>' +
         '<div class="receipt-meta">' +
           '<div><span>No. order</span><b>#' + order.id + '</b></div>' +

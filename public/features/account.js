@@ -42,6 +42,13 @@ async function enterApp(st) {
     '<div><button class="ghost sm" type="button" id="btnLogout">Keluar</button></div>';
   $('#btnLogout').onclick = logout;
   vHeader();
+  if(window.souqary)j('/api/store-profile').then(({data})=>{
+   window.desktopShop=data?.nama||'Souqary'
+   if(/^data:image\/png;base64,[a-zA-Z0-9+/=]+$/.test(data?.logo||'')){
+    window.desktopLogo=data.logo
+    document.querySelector('.brand img').src=data.logo
+   }
+  }).catch(()=>{})
   // Sidebar toggle: collapse/expand
   $('#sidebarToggle').onclick = () => {
     const app = $('#app');

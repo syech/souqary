@@ -43,3 +43,7 @@ test/**/REPORT.md
 *.sqlite*
 *.pem
 *.key
+
+/desktop/stage/
+/desktop/dist/
+/desktop/qa-data/

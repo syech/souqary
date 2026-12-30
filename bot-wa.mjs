@@ -130,11 +130,12 @@ async function main() {
       process.exit(2);
     }
     if (qr) {
-      terminal.generate(qr, { small: true });
+      if(process.send)process.send({qr});else terminal.generate(qr, { small: true });
       console.log('\n[wa] SCAN QR: buka WA → Linked Devices → Link a Device → arahkan ke QR di atas.');
       console.log('[wa] Sesi tersimpan di .baileys-session — restart TIDAK perlu scan ulang.\n');
     }
     if (connection === 'open') {
+      process.send?.({connected:true})
       if(standby){
         writeStatus({connected:true});
         clearInterval(heartbeat);heartbeat=setInterval(()=>writeStatus({connected:true}),30000);

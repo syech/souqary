@@ -479,6 +479,7 @@ function vHeader(){
   b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+path+'</svg>'
   return b
  }
+ if(window.souqary&&isOwner())$('#sideUser').prepend(icon('Desktop · Ctrl ,','<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/>',()=>window.souqary.options()))
  $('#sideUser').prepend(icon('Cari · Ctrl K','<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',vSearch),
  icon('Perlu perhatian','<path d="M5 9a7 7 0 0 1 14 0c0 4 2 7 2 8H3c0-1 2-4 2-8M10 21h4"/>',async()=>{
    const list=await vGet('/api/products')
@@ -527,4 +528,3 @@ document.addEventListener('keydown',e=>{
  const action={F1:()=>$('#kasirSearch').focus(),F3:()=>{if(innerWidth<=860)$('#seksi-kasir').classList.add('cartOnly');$('#custNama').focus()},F4:holdSale,F6:()=>$('#heldBtn').click()}[e.key]
  if(action){e.preventDefault();action()}
 })
-

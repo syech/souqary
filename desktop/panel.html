@@ -1,0 +1,39 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self'">
+<title>Souqary Desktop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5ef;color:#142f26;font:15px/1.45 "Segoe UI",sans-serif}
+main{width:min(880px,96vw);display:grid;grid-template-columns:34% 66%;min-height:min(534px,96vh);background:white;border:1px solid #d8e3db;border-radius:22px;box-shadow:0 18px 60px #13372912}
+aside{background:#102f26;color:#fff;border-radius:21px 0 0 21px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;letter-spacing:-1px}
+small{color:#b2d9c6;font-size:13px}aside b{font-size:24px;font-weight:500;letter-spacing:-.5px}
+article{padding:28px 38px;align-self:center;min-width:0}
+h1{font-size:27px;letter-spacing:-.8px;margin:8px 0 4px}p{color:#546960;margin:5px 0 16px}
+button,input{font:inherit;border:1px solid #cbdad1;border-radius:10px;padding:11px 15px;background:white;color:inherit;max-width:100%}
+button{font-weight:600;cursor:pointer}button:hover{background:#e4f5ec}button.primary{background:#116348;color:#fff;border-color:transparent}button.primary:hover{background:#084f35}
+button:disabled{opacity:.55}input:not([type=checkbox]){display:block;width:100%;margin:4px 0 9px}
+label{font-weight:500;display:block;margin:7px 0}input[type=checkbox]{accent-color:#116348;width:18px;height:18px;vertical-align:middle}
+.row,nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}nav button{font-size:14px;padding:7px 12px}
+.wide{display:block;width:100%;margin-top:12px;text-align:left;padding:15px 18px}
+#msg{color:#993416;font-weight:500}#qr:not([src]),[hidden]{display:none}#qr{width:172px;float:right}
+em{font-style:normal;letter-spacing:1.7px;font-size:12px;color:#136045;font-weight:bold}
+@media(max-height:660px){article,aside{padding:18px 26px}input:not([type=checkbox]){padding:7px}h1{font-size:24px}p{margin-bottom:7px}}
+</style>
+<main><aside><div class="brand"><img src="icon.png" width="43"> Souqary</div>
+<svg viewBox="0 0 230 158" fill="none" stroke="#94dbb4" stroke-width="2.3" stroke-linejoin="round"><path d="M22 134h185M45 134V71h138v63M37 63l15-35h125l15 35q-12 20-26 1-13 19-27 0-13 19-26 0-13 19-26 0-13 19-26 0-14 19-24-1Z" fill="#184838"/><path d="M65 134V88h32v46m13-46h55v32h-55zM76 28l-9 34m40-34v34m32-34 4 34"/><path d="M142 7h75v37h-43l-12 10V44h-20Z" fill="#97e3b3"/><path d="m168 25 7 6 13-12" stroke="#154234" stroke-width="4"/></svg>
+<div><b>Kasir di komputer Anda</b><br><small>Data toko tersimpan lokal. Simpan cadangan di perangkat lain.</small></div></aside>
+<article><em id="step">SOUQARY DESKTOP</em><h1 id="title">Menyiapkan aplikasi…</h1>
+<section id="start" hidden><p>Mulai dengan toko kosong atau gunakan cadangan Souqary Anda.</p><button class="primary wide" id="create">Buat toko baru →</button><button class="wide" data-cmd="restore">Pulihkan dari cadangan .dump</button></section>
+<form id="new" hidden>
+<button type="button" data-cmd="logo">Pilih logo toko (opsional)</button> <img id="preview" hidden width="34" height="34" alt="Logo" style="vertical-align:middle"><label>Nama toko<input id="shop" minlength="2" maxlength="60" required placeholder="Nama yang tampil di profil toko"></label>
+<label>Kata sandi owner<input id="pass" type="password" minlength="16" required placeholder="Minimal 16 karakter"></label>
+<label>Ulangi kata sandi<input type="password" id="again" required></label>
+<p>Nama pengguna Anda adalah <b>owner</b>. Mata uang rupiah, tanpa pajak otomatis.</p>
+<div class="row"><button type="button" id="back">Kembali</button><button class="primary">Buat dan buka kasir</button></div></form>
+<section id="retry" hidden><button data-cmd="retry">Coba lagi</button> <button data-cmd="exit">Keluar</button></section>
+<section id="options" hidden>
+<nav><button data-tab="general">Aplikasi</button><button data-tab="wa">WhatsApp & AI</button><button data-tab="data">Cadangan</button></nav>
+<div id="general"><label><input id="launch" type="checkbox"> Buka saat masuk Windows</label><label><input id="hide" type="checkbox"> Simpan di tray saat jendela ditutup</label><p>F11 untuk layar penuh. Atur profil toko dan printer di menu Pengaturan kasir.</p><p id="version"></p><button id="check" data-cmd="check">Periksa pembaruan</button></div>
+<div id="wa" hidden><img id="qr" alt="QR perangkat tertaut"><label><input id="bot" type="checkbox"> Aktifkan bot WhatsApp</label><p id="status"></p><p>Jika aktif, bot dapat mengirim pesan otomatis. Pindai QR melalui Perangkat Tertaut. Gunakan nomor khusus toko.</p><label>API key Groq (opsional)<input autocomplete="off" id="ai" type="password"></label><label><input type="checkbox" id="clear"> Hapus kunci tersimpan</label></div>
+<div id="data" hidden><p>Data dicadangkan setiap hari saat aplikasi aktif. Salin berkas .dump ke media yang aman. Sesi WhatsApp dan kunci AI tidak termasuk.</p><div class="row"><button data-cmd="backup">Cadangkan sekarang</button><button data-cmd="folder">Buka folder</button><button data-cmd="restore">Pulihkan cadangan</button></div></div>
+<div class="row"><button data-cmd="close">Kembali</button><button class="primary" id="save" data-cmd="save">Simpan pengaturan</button></div></section>
+<div id="msg" role="status"></div></article></main><script src="panel.js"></script></html>

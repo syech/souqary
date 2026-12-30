@@ -1,0 +1,65 @@
+{
+  "name": "souqary-desktop",
+  "productName": "Souqary",
+  "version": "1.0.0-beta.1",
+  "description": "Kasir lokal dan manajemen toko Souqary",
+  "author": "Souqary",
+  "private": true,
+  "license": "MIT",
+  "main": "main.cjs",
+  "scripts": {
+    "dist": "node build/stage.cjs && electron-builder --win nsis --x64 --publish never",
+    "stage": "node build/stage.cjs",
+    "pack": "electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0",
+    "playwright-core": "^1.66.1",
+    "png-to-ico": "^3.0.1",
+    "pngjs": "^7.0.0"
+  },
+  "build": {
+    "appId": "org.souqary.desktop",
+    "npmRebuild": false,
+    "files": [
+      "*.cjs",
+      "*.html",
+      "*.css",
+      "*.png",
+      "panel.js"
+    ],
+    "extraResources": [
+      {
+        "from": "stage",
+        "to": "runtime"
+      }
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "syech",
+        "repo": "souqary"
+      }
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": "nsis",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "artifactName": "Souqary-Setup-${version}-${arch}.${ext}"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "compression": "normal",
+    "afterPack": "build/copy.cjs"
+  }
+}

@@ -1,5 +1,7 @@
 ![Souqary](docs/images/souqary.svg)
 
+**[Download Souqary Desktop for Windows x64 · Beta · Indonesian UI](https://github.com/syech/souqary/releases/download/v1.0.0-beta.1/Souqary-Setup-1.0.0-beta.1-x64.exe)** · [Windows / Panduan](desktop/README.md) · [SHA256](https://github.com/syech/souqary/releases/tag/v1.0.0-beta.1)
+
 [English](README.md) · [Bahasa Indonesia](README.id.md) · [العربية](README.ar.md)
 
 # From a WhatsApp question to a sale at the counter

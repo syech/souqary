@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'node:url'
 import 'dotenv/config';
 import express from 'express';
 import cookieParser from 'cookie-parser';
@@ -27,6 +28,10 @@ import { registerProspects } from './lib/routes/prospects.mjs';
 import { registerInstagram } from './lib/routes/instagram.mjs';
 
 const app = express();
+if(process.env.SOUQARY_DESKTOP_KEY) app.use((req,res,next)=>{
+  if (req.headers['x-souqary-desktop']!==process.env.SOUQARY_DESKTOP_KEY) return res.sendStatus(403)
+  next()
+})
 app.use(express.json());
 app.use(cookieParser());
 
@@ -72,7 +77,7 @@ await registerOutreach(app, authRequired, ownerOnly);
 await registerProspects(app, authRequired, ownerOnly);
 await registerInstagram(app, authRequired, ownerOnly);
 
-app.use(express.static('public'));
+app.use(express.static(fileURLToPath(new URL('./public',import.meta.url))));
 
 app.listen(PORT, process.env.POS_BIND_ADDRESS || undefined, () => {
   console.log(`[pos] web kasir jalan di http://localhost:${PORT}`);

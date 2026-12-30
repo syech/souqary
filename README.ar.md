@@ -1,5 +1,7 @@
 ![Souqary](docs/images/souqary.svg)
 
+**[تنزيل سوقاري لنظام ويندوز 64 بت · نسخة تجريبية بواجهة إندونيسية](https://github.com/syech/souqary/releases/download/v1.0.0-beta.1/Souqary-Setup-1.0.0-beta.1-x64.exe)** · [Windows / Panduan](desktop/README.md) · [SHA256](https://github.com/syech/souqary/releases/tag/v1.0.0-beta.1)
+
 [English](README.md) · [Bahasa Indonesia](README.id.md) · [العربية](README.ar.md)
 
 <h1 dir="rtl">من سؤال على واتساب إلى عملية بيع في المتجر</h1>

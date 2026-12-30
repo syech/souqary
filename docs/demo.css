@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f1;color:#13372d;font:16px/1.4 "Segoe UI",sans-serif}
+header,.intro,h2,.row,.options{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{background:#102e26;color:white;padding:12px max(4%,(100% - 1040px)/2);font-size:23px;font-weight:bold;justify-content:flex-start}
+a{margin-left:auto;color:#9aefbc;font-size:15px}
+main{width:min(92%,1040px);margin:clamp(10px,3vh,38px) auto}
+small{letter-spacing:2px;font-weight:bold;color:#116348}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,4vw,38px);letter-spacing:-1px}
+p,span{font-size:14px;color:#52675f;font-weight:400}
+p{margin:4px 0 16px}
+.panels{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+section{background:white;padding:clamp(14px,2vw,24px);border:1px solid #d6e2d9;border-radius:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 16px #18392f08}
+h2{font-size:21px}
+.conversation{background:#f0f5ef;padding:14px;border-radius:14px}
+.customer,.assistant{width:fit-content;max-width:92%;border-radius:12px 12px 12px 2px;background:white;padding:9px 14px}
+.customer{margin:0 0 10px auto;background:#c7f2d6;border-radius:12px 12px 2px 12px}
+#reply{margin-top:10px}
+button{border:1px solid #b3ccc0;background:white;color:#116348;padding:10px 14px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.options button{flex:1}
+button[aria-pressed=true],button:hover{background:#e3f7ec;border-color:#116348}
+.primary{background:#116348;color:white;border-color:#116348;width:100%}
+.primary:hover{background:#084633}
+#order{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.empty{text-align:center;padding:32px 8px;border:2px dashed #dbe5dd;border-radius:12px;color:#52675f}
+.total{border-top:1px dashed #b3ccc0;padding-top:14px;font-size:21px}
+#actions{display:grid;gap:10px}
+#back{display:none}
+@media(max-height:780px),(max-width:850px){
+body{font-size:14px}header{padding-block:6px}main{margin:8px auto}h1{font-size:26px}section{padding:12px;gap:9px}
+.conversation,.customer,.assistant,button{padding:7px 10px}p{margin-bottom:8px}h2{font-size:18px}}
+@media(max-width:760px){
+.panels{display:block}.away{display:none}#back{display:block}#order{min-height:190px}p,span{font-size:12px}}
+@media(max-height:630px){
+header,small{display:none}section{gap:5px}.customer{margin-bottom:4px}#reply{margin-top:4px}
+body{font-size:13px}.assistant,.customer{padding:4px 7px}}

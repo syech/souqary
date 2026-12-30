@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Souqary · Demo interaktif</title>
+<link rel="stylesheet" href="demo.css">
+<script defer src="demo.js"></script>
+<header><svg viewBox="0 0 64 64" width="38" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#116348"/><path d="M13 27h38v18q0 5-5 5H30l-10 7v-7h-2q-5 0-5-5Z" fill="#edfff5"/><path d="M16 13h32l6 13q-5 8-11 1-5 7-11 0-5 7-11 0-6 7-11-1Z" fill="#9aefbc" stroke="#116348" stroke-width="2"/><path d="M24 36q8 10 16 0" stroke="#116348" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Souqary <a href="https://github.com/syech/souqary">GitHub ↗</a></header>
+<main>
+<div class="intro"><div><small>DEMO INTERAKTIF</small><h1>Dari chat ke kasir</h1></div><button id="reset">Ulangi</button></div>
+<p>Data fiktif · Simulasi tanpa koneksi WhatsApp, AI, atau pembayaran nyata.</p>
+<div class="panels">
+<section id="chat">
+<h2>WhatsApp <span>01 / Tanya produk</span></h2>
+<div class="conversation">
+<div class="customer">Ada kurma apa saja?</div>
+<div class="assistant"><b>Souqary AI</b><br>Ada kurma Ajwa dan Sukari. Mau cek harga untuk 3 kotak?</div>
+<div id="reply" aria-live="polite"></div>
+</div>
+<div class="options"><button id="ajwa">Ajwa × 3</button><button id="sukari">Sukari × 3</button></div>
+<button class="primary" id="add">Masukkan ke keranjang →</button>
+</section>
+<section id="sale" class="away">
+<h2 id="title">Keranjang <span>02 / Pembayaran</span></h2>
+<div id="order" aria-live="polite"></div>
+<div id="actions"></div>
+<button id="back">← Kembali ke chat</button>
+</section>
+</div></main></html>
